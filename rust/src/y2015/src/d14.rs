@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use utils::prelude::*;
 
 pub struct Day14;
 

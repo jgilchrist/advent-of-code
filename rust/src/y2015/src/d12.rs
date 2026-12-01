@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use std::iter::Peekable;
-use std::str::Chars;
 use utils::prelude::*;
 
 pub struct Day12;
