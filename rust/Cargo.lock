@@ -217,3 +217,12 @@ dependencies = [
  "itertools",
  "utils",
 ]
+
+[[package]]
+name = "y2026"
+version = "1.0.0"
+dependencies = [
+ "aoc",
+ "itertools",
+ "utils",
+]
