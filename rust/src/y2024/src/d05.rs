@@ -8,8 +8,11 @@ impl AocSolution for Day05 {
     type Input = (Vec<[u32; 2]>, Vec<Vec<u32>>);
 
     fn process_input(input: Input) -> Self::Input {
-        // TODO
         let (rules, updates) = input.split_once("\n\n");
+
+        // TODO
+        let rules = rules.raw();
+        let updates = updates.raw();
 
         let rules = rules
             .lines()
