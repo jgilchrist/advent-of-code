@@ -31,7 +31,7 @@ where
         }
 
         if heuristic_fn(&node) == 0 {
-            goal = Some(node.clone());
+            goal = Some(node);
         }
     }
 

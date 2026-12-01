@@ -14,7 +14,7 @@ pub struct Grid<T> {
 
 impl<T> Grid<T> {
     pub(crate) fn new(x_size: usize, y_size: usize, cells: Vec<T>) -> Self {
-        assert!(cells.len() == x_size * y_size);
+        assert_eq!(cells.len(), x_size * y_size);
         Self {
             x_size,
             y_size,

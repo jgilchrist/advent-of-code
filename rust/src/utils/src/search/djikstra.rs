@@ -27,12 +27,12 @@ where
             if cost_to_neighbor_on_this_path < *best_distance.get(&neighbor).unwrap_or(&u32::MAX) {
                 best_distance.insert(neighbor.clone(), cost_to_neighbor_on_this_path);
                 previous.insert(neighbor.clone(), node.clone());
-                to_process.push(cost_to_neighbor_on_this_path, neighbor.clone());
+                to_process.push(cost_to_neighbor_on_this_path, neighbor);
             }
         }
 
         if is_goal(&node) {
-            goal = Some(node.clone());
+            goal = Some(node);
         }
     }
 
