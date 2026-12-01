@@ -30,13 +30,13 @@ pub const trait ToSolution {
     fn to_solution(self) -> Solution;
 }
 
-impl const ToSolution for Solution {
+const impl ToSolution for Solution {
     fn to_solution(self) -> Solution {
         self
     }
 }
 
-impl const ToSolution for &'static str {
+const impl ToSolution for &'static str {
     fn to_solution(self) -> Solution {
         Solution::String(self)
     }
@@ -53,37 +53,37 @@ impl ToSolution for String {
     }
 }
 
-impl const ToSolution for u16 {
+const impl ToSolution for u16 {
     fn to_solution(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-impl const ToSolution for u32 {
+const impl ToSolution for u32 {
     fn to_solution(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-impl const ToSolution for u64 {
+const impl ToSolution for u64 {
     fn to_solution(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-impl const ToSolution for usize {
+const impl ToSolution for usize {
     fn to_solution(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-impl const ToSolution for i32 {
+const impl ToSolution for i32 {
     fn to_solution(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-impl const ToSolution for i64 {
+const impl ToSolution for i64 {
     fn to_solution(self) -> Solution {
         Solution::Number(self)
     }
