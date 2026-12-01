@@ -61,7 +61,9 @@ fn parse_point(s: &str) -> Vec2 {
     Vec2 { x, y }
 }
 
-fn parse_line(s: &str) -> Line {
+fn parse_line(s: Input) -> Line {
+    // TODO
+    let s = s.raw();
     let points: Vec<_> = s.split(" -> ").collect();
     let (p1, p2) = (points[0], points[1]);
 
@@ -74,7 +76,7 @@ fn parse_line(s: &str) -> Line {
 impl AocSolution for Day05 {
     type Input = Vec<Line>;
     fn process_input(input: Input) -> Self::Input {
-        input.lines().map(parse_line).collect()
+        input.lines().map(parse_line)
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(6267);

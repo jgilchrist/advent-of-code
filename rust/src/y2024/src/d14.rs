@@ -44,17 +44,10 @@ fn mean(ns: &[f64]) -> f64 {
 impl AocSolution for Day14 {
     type Input = Vec<Robot>;
     fn process_input(input: Input) -> Self::Input {
-        input
-            .lines()
-            .map(|l| {
-                let [px, py, vx, vy] = inputs::n_numbers(l);
-
-                Robot {
-                    position: Vec2::new(px, py),
-                    velocity: Vec2::new(vx, vy),
-                }
-            })
-            .collect()
+        input.lines().with_n_numbers(|[px, py, vx, vy]| Robot {
+            position: Vec2::new(px, py),
+            velocity: Vec2::new(vx, vy),
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(225521010);

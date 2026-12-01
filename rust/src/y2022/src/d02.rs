@@ -88,7 +88,8 @@ impl AocSolution for Day02 {
     fn process_input(input: Input) -> Self::Input {
         input
             .lines()
-            .map(|l| l.chars().collect::<Vec<_>>())
+            .map(|l| l.chars())
+            .into_iter()
             .map(|l| (*l.first().unwrap(), *l.get(2).unwrap()))
             .collect()
     }

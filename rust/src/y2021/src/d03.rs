@@ -44,7 +44,7 @@ fn least_common_in(items: &[char]) -> char {
 impl AocSolution for Day03 {
     type Input = Vec<Vec<char>>;
     fn process_input(input: Input) -> Self::Input {
-        input.lines().map(|l| l.chars().collect()).collect()
+        input.lines().map(|l| l.chars())
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2261546);

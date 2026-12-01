@@ -56,7 +56,7 @@ fn is_goal(grid: &Grid<Cell>, pos: Vec2) -> bool {
 impl AocSolution for Day12 {
     type Input = (Grid<Cell>, Vec2);
     fn process_input(input: Input) -> Self::Input {
-        let grid = inputs::grid_of::<Cell>(input);
+        let grid = input.grid::<Cell>();
         let start = grid
             .iter_cells()
             .find(|(_, cell)| cell.is_start())

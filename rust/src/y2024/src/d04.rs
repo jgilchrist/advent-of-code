@@ -1,14 +1,13 @@
 use aoc::prelude::*;
 use utils::geometry::d2::coordinates::PrincipalWinds;
 use utils::geometry::d2::grid::Grid;
-use utils::prelude::*;
 
 pub struct Day04;
 
 impl AocSolution for Day04 {
     type Input = Grid<char>;
     fn process_input(input: Input) -> Self::Input {
-        inputs::grid_of::<char>(input)
+        input.grid()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2569);

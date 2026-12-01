@@ -6,7 +6,9 @@ pub struct Day01;
 impl AocSolution for Day01 {
     type Input = Vec<u32>;
     fn process_input(input: Input) -> Self::Input {
+        // TODO
         let mut calories = input
+            .raw()
             .split("\n\n")
             .map(|group| inputs::separated_by::<u32>(group, "\n"))
             .map(|group| group.iter().sum())

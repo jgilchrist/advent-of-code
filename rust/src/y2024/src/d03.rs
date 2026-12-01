@@ -12,7 +12,7 @@ enum Command {
 impl AocSolution for Day03 {
     type Input = String;
     fn process_input(input: Input) -> Self::Input {
-        input.to_owned()
+        input.raw()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(159892596);
