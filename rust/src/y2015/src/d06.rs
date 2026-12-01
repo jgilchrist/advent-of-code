@@ -11,26 +11,23 @@ pub enum Command {
     Toggle,
 }
 
+fn next_square(c: &mut inputs::Captures) -> Square {
+    Square::new((c.next_i32(), c.next_i32()), (c.next_i32(), c.next_i32()))
+}
+
 impl AocSolution for Day06 {
     type Input = Vec<(Square, Command)>;
     fn process_input(input: Input) -> Self::Input {
-        let next_square = |mut c: inputs::Captures| -> Square {
-            Square::new((c.next_i32(), c.next_i32()), (c.next_i32(), c.next_i32()))
-        };
-
-        input.lines().with_regexes(vec![
-            (
-                r"turn on (\d+),(\d+) through (\d+),(\d+)",
-                Box::new(move |mut c| (next_square(c), Command::TurnOn)),
-            ),
-            (
-                r"turn off (\d+),(\d+) through (\d+),(\d+)",
-                Box::new(move |mut c| (next_square(c), Command::TurnOff)),
-            ),
-            (
-                r"toggle (\d+),(\d+) through (\d+),(\d+)",
-                Box::new(move |mut c| (next_square(c), Command::Toggle)),
-            ),
+        input.lines().with_regexes([
+            (r"turn on (\d+),(\d+) through (\d+),(\d+)", |c| {
+                (next_square(c), Command::TurnOn)
+            }),
+            (r"turn off (\d+),(\d+) through (\d+),(\d+)", |c| {
+                (next_square(c), Command::TurnOff)
+            }),
+            (r"toggle (\d+),(\d+) through (\d+),(\d+)", |c| {
+                (next_square(c), Command::Toggle)
+            }),
         ])
     }
 

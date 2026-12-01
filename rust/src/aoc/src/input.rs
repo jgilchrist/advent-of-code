@@ -69,7 +69,10 @@ impl InputLines<String> {
         InputLines { lines }
     }
 
-    pub fn with_regexes<T>(self, regexes: Vec<(&'static str, TransformFn<T>)>) -> Vec<T> {
+    pub fn with_regexes<T, const N: usize>(
+        self,
+        regexes: [(&'static str, fn(&mut Captures) -> T); N],
+    ) -> Vec<T> {
         let compiled_regexes = regexes
             .into_iter()
             .map(|(re, x)| ("^".to_owned() + re + "$", x))
@@ -79,11 +82,10 @@ impl InputLines<String> {
         self.lines
             .into_iter()
             .map(|l| {
-                let regexes: &[(Regex, TransformFn<T>)] = &compiled_regexes;
+                let regexes: &[(Regex, fn(&mut Captures) -> T)] = &compiled_regexes;
                 for (regex, transform_fn) in regexes {
                     if let Some(captures) = regex.captures(&l) {
-                        let mut c = Captures::new(captures);
-                        return transform_fn(&mut c);
+                        return transform_fn(&mut Captures::new(captures));
                     }
                 }
 

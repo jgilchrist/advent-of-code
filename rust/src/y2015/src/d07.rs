@@ -25,65 +25,51 @@ pub enum Operation {
 #[derive(Debug, Clone)]
 pub struct Instruction(Operation, Var);
 
+fn next_var(c: &mut inputs::Captures) -> Var {
+    Var(c.next_string())
+}
+
+#[expect(clippy::option_if_let_else)]
+fn next_operand(c: &mut inputs::Captures) -> Operand {
+    let val = c.next_string();
+
+    match val.parse::<u16>() {
+        Ok(literal) => Operand::Literal(literal),
+        Err(_) => Operand::Var(Var(val)),
+    }
+}
+
 impl AocSolution for Day07 {
     type Input = Vec<Instruction>;
     fn process_input(input: Input) -> Self::Input {
-        let next_var = |c: &mut inputs::Captures| -> Var { Var(c.next_string()) };
-
-        #[expect(clippy::option_if_let_else)]
-        let next_operand = |c: &mut inputs::Captures| -> Operand {
-            let val = c.next_string();
-
-            match val.parse::<u16>() {
-                Ok(literal) => Operand::Literal(literal),
-                Err(_) => Operand::Var(Var(val)),
-            }
-        };
-
-        input.lines().with_regexes(vec![
-            (
-                r"(\w+) -> (\w+)",
-                Box::new(move |c| Instruction(Operation::Assign(next_operand(c)), next_var(c))),
-            ),
-            (
-                r"NOT (\w+) -> (\w+)",
-                Box::new(move |c| {
-                    Instruction(Operation::Not(next_operand(c)), Var(c.next_string()))
-                }),
-            ),
-            (
-                r"(\w+) AND (\w+) -> (\w+)",
-                Box::new(move |c| {
-                    Instruction(
-                        Operation::And(next_operand(c), next_operand(c)),
-                        next_var(c),
-                    )
-                }),
-            ),
-            (
-                r"(\w+) OR (\w+) -> (\w+)",
-                Box::new(move |c| {
-                    Instruction(Operation::Or(next_operand(c), next_operand(c)), next_var(c))
-                }),
-            ),
-            (
-                r"(\w+) LSHIFT (\d+) -> (\w+)",
-                Box::new(move |c| {
-                    Instruction(
-                        Operation::LShift(next_operand(c), c.next_u8()),
-                        Var(c.next_string()),
-                    )
-                }),
-            ),
-            (
-                r"(\w+) RSHIFT (\d+) -> (\w+)",
-                Box::new(move |c| {
-                    Instruction(
-                        Operation::RShift(next_operand(c), c.next_u8()),
-                        Var(c.next_string()),
-                    )
-                }),
-            ),
+        input.lines().with_regexes([
+            (r"(\w+) -> (\w+)", |c| {
+                Instruction(Operation::Assign(next_operand(c)), next_var(c))
+            }),
+            (r"NOT (\w+) -> (\w+)", |c| {
+                Instruction(Operation::Not(next_operand(c)), Var(c.next_string()))
+            }),
+            (r"(\w+) AND (\w+) -> (\w+)", |c| {
+                Instruction(
+                    Operation::And(next_operand(c), next_operand(c)),
+                    next_var(c),
+                )
+            }),
+            (r"(\w+) OR (\w+) -> (\w+)", |c| {
+                Instruction(Operation::Or(next_operand(c), next_operand(c)), next_var(c))
+            }),
+            (r"(\w+) LSHIFT (\d+) -> (\w+)", |c| {
+                Instruction(
+                    Operation::LShift(next_operand(c), c.next_u8()),
+                    Var(c.next_string()),
+                )
+            }),
+            (r"(\w+) RSHIFT (\d+) -> (\w+)", |c| {
+                Instruction(
+                    Operation::RShift(next_operand(c), c.next_u8()),
+                    Var(c.next_string()),
+                )
+            }),
         ])
     }
 
