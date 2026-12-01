@@ -7,7 +7,7 @@ pub struct Day08;
 impl AocSolution for Day08 {
     type Input = Grid<u32>;
     fn process_input(input: Input) -> Self::Input {
-        inputs::grid_of::<u32>(input)
+        input.grid()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1717);

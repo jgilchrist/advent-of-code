@@ -9,10 +9,14 @@ impl AocSolution for Day09 {
     fn process_input(input: Input) -> Self::Input {
         input
             .lines()
-            .flat_map(|l| {
-                let (dir, amount) = l.split_once(' ').unwrap();
+            .map(|l| {
+                let (dir, amount) = l.split_once(" ");
 
-                let dir = match dir {
+                // TODO
+                let dir = dir.raw();
+                let amount = amount.raw();
+
+                let dir = match dir.as_str() {
                     "U" => CardinalDirection::North,
                     "D" => CardinalDirection::South,
                     "L" => CardinalDirection::West,
@@ -24,6 +28,8 @@ impl AocSolution for Day09 {
 
                 std::iter::repeat_n(dir, amount)
             })
+            .into_iter()
+            .flatten()
             .collect()
     }
 
