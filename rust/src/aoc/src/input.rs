@@ -41,8 +41,6 @@ impl<T> InputLines<T> {
     }
 }
 
-type TransformFn<T> = Box<dyn Fn(&mut Captures) -> T>;
-
 impl InputLines<String> {
     pub fn n_positive_numbers<const N: usize>(self) -> Vec<[u32; N]> {
         let positive_numbers_regex = Regex::new(r"\d+").unwrap();
@@ -67,6 +65,25 @@ impl InputLines<String> {
         let lines = self.n_positive_numbers::<N>().into_iter().map(f).collect();
 
         InputLines { lines }
+    }
+
+    pub fn with_regex<T>(
+        self,
+        regex: &'static str,
+        transform_fn: fn(&mut Captures) -> T,
+    ) -> Vec<T> {
+        let compiled_regex = Regex::new(regex).unwrap();
+
+        self.lines
+            .into_iter()
+            .map(|l| {
+                if let Some(captures) = compiled_regex.captures(&l) {
+                    return transform_fn(&mut Captures::new(captures));
+                }
+
+                panic!("Did not match any regexes: \"{l}\"");
+            })
+            .collect()
     }
 
     pub fn with_regexes<T, const N: usize>(

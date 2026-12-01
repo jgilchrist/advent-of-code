@@ -32,18 +32,21 @@ fn calculate_all_journey_distances(distances: &Map<Route, u32>) -> Vec<u32> {
 
 impl AocSolution for Day09 {
     type Input = Map<Route, u32>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::match_per_line(input, r"(\w+) to (\w+) = (\d+)")
-            .flat_map(|mut line| {
-                let from_city = City(line.next_string());
-                let to_city = City(line.next_string());
-                let distance = line.next_u32();
+    fn process_input(input: Input) -> Self::Input {
+        input
+            .lines()
+            .with_regex(r"(\w+) to (\w+) = (\d+)", |c| {
+                let from_city = City(c.next_string());
+                let to_city = City(c.next_string());
+                let distance = c.next_u32();
 
                 [
                     (Route(from_city.clone(), to_city.clone()), distance),
                     (Route(to_city, from_city), distance),
                 ]
             })
+            .into_iter()
+            .flatten()
             .collect()
     }
 
