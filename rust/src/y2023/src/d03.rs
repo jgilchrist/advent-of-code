@@ -115,7 +115,7 @@ fn get_numbers_next_to_symbols(grid: &Grid<Cell>) -> Vec<Vec<u32>> {
 impl AocSolution for Day03 {
     type Input = Grid<Cell>;
     fn process_input(input: Input) -> Self::Input {
-        inputs::grid_of::<Cell>(input)
+        input.grid()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(535235);

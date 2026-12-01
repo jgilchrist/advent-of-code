@@ -1,4 +1,5 @@
 use regex::Regex;
+use std::str::FromStr;
 use utils::geometry::d2::grid::Grid;
 use utils::inputs::Captures;
 
@@ -17,6 +18,25 @@ impl Input {
         self.raw.clone()
     }
 
+    pub fn separated_by<T>(self, separator: &str) -> Vec<T>
+    where
+        T: FromStr,
+        <T as FromStr>::Err: std::fmt::Debug,
+    {
+        self.raw
+            .split(separator)
+            .map(|i| i.parse::<T>().unwrap())
+            .collect()
+    }
+
+    pub fn comma_separated<T>(self) -> Vec<T>
+    where
+        T: FromStr,
+        <T as FromStr>::Err: std::fmt::Debug,
+    {
+        self.separated_by::<T>(",")
+    }
+
     pub fn split_once(self, delimiter: &str) -> (Input, Input) {
         let (left, right) = self.raw.split_once(delimiter).unwrap();
         (Self::new(left.to_string()), Self::new(right.to_string()))
@@ -28,7 +48,7 @@ impl Input {
         }
     }
 
-    pub fn grid_of<T>(self) -> Grid<T>
+    pub fn grid<T>(self) -> Grid<T>
     where
         T: From<char>,
     {

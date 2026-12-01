@@ -31,8 +31,9 @@ fn run_instruction(state: &State, instruction: &Instruction) -> (State, Vec<Vec2
 impl AocSolution for Day01 {
     type Input = Vec<Instruction>;
     fn process_input(input: Input) -> Self::Input {
+        // TODO
         input
-            .trim()
+            .raw()
             .split(", ")
             .map(|s| Instruction {
                 direction: match s.chars().next().unwrap() {

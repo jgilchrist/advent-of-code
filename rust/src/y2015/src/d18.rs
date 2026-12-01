@@ -80,7 +80,7 @@ fn count_lit_cells(map: &Grid<Cell>) -> usize {
 impl AocSolution for Day18 {
     type Input = Grid<Cell>;
     fn process_input(input: Input) -> Self::Input {
-        input.grid_of::<Cell>()
+        input.grid()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(768);
