@@ -17,13 +17,12 @@ fn priority_of(c: char) -> u32 {
 impl AocSolution for Day03 {
     type Input = Vec<Rucksack>;
     fn process_input(input: Input) -> Self::Input {
-        input
-            .lines()
-            .map(|l| {
-                let (left, right) = l.split_at(l.len() / 2);
-                (left.chars().collect(), right.chars().collect())
-            })
-            .collect()
+        input.lines().map(|l| {
+            // TODO
+            let l = l.raw();
+            let (left, right) = l.split_at(l.len() / 2);
+            (left.chars().collect(), right.chars().collect())
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(8252);
