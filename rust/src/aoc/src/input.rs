@@ -1,4 +1,5 @@
 use regex::Regex;
+use utils::geometry::d2::grid::Grid;
 use utils::inputs::Captures;
 
 pub struct Input {
@@ -12,14 +13,39 @@ impl Input {
         }
     }
 
-    pub fn raw(&self) -> String {
+    pub fn raw(self) -> String {
         self.raw.clone()
     }
 
-    pub fn lines(&self) -> InputLines<String> {
+    pub fn split_once(self, delimiter: &str) -> (Input, Input) {
+        let (left, right) = self.raw.split_once(delimiter).unwrap();
+        (Self::new(left.to_string()), Self::new(right.to_string()))
+    }
+
+    pub fn lines(self) -> InputLines<String> {
         InputLines {
             lines: self.raw.lines().map(|l| l.to_owned()).collect::<Vec<_>>(),
         }
+    }
+
+    pub fn grid_of<T>(self) -> Grid<T>
+    where
+        T: From<char>,
+    {
+        let lines = self.raw.lines().collect::<Vec<_>>();
+        let x_size = lines[0].len();
+        let y_size = lines.len();
+
+        Grid::new(
+            x_size,
+            y_size,
+            self.raw
+                .lines()
+                .collect::<String>()
+                .chars()
+                .map(|c| c.into())
+                .collect(),
+        )
     }
 
     pub fn chars(&self) -> Vec<char> {
@@ -42,6 +68,46 @@ impl<T> InputLines<T> {
 }
 
 impl InputLines<String> {
+    pub fn map<T>(self, f: impl Fn(String) -> T) -> Vec<T> {
+        self.lines.into_iter().map(f).collect()
+    }
+
+    pub fn n_numbers<const N: usize>(self) -> Vec<[i32; N]> {
+        let numbers_regex = Regex::new(r"-?\d+").unwrap();
+
+        self.lines
+            .iter()
+            .map(|s| {
+                numbers_regex
+                    .find_iter(s)
+                    .map(|i| i.as_str().parse::<i32>().unwrap())
+                    .collect::<Vec<_>>()
+                    .try_into()
+                    .expect("Incorrect number of numbers")
+            })
+            .collect::<Vec<_>>()
+    }
+
+    pub fn with_n_numbers<const N: usize, T>(self, f: impl Fn([i32; N]) -> T) -> Vec<T> {
+        self.n_numbers::<N>().into_iter().map(f).collect()
+    }
+
+    pub fn positive_numbers(self) -> Vec<Vec<u32>> {
+        let positive_numbers_regex = Regex::new(r"\d+").unwrap();
+
+        self.lines
+            .iter()
+            .map(|s| {
+                positive_numbers_regex
+                    .find_iter(&s)
+                    .map(|i| i.as_str().parse::<u32>().unwrap())
+                    .collect::<Vec<_>>()
+                    .try_into()
+                    .expect("Incorrect number of numbers")
+            })
+            .collect::<Vec<_>>()
+    }
+
     pub fn n_positive_numbers<const N: usize>(self) -> Vec<[u32; N]> {
         let positive_numbers_regex = Regex::new(r"\d+").unwrap();
 
@@ -58,13 +124,8 @@ impl InputLines<String> {
             .collect::<Vec<_>>()
     }
 
-    pub fn with_n_positive_numbers<const N: usize, T>(
-        self,
-        f: impl Fn([u32; N]) -> T,
-    ) -> InputLines<T> {
-        let lines = self.n_positive_numbers::<N>().into_iter().map(f).collect();
-
-        InputLines { lines }
+    pub fn with_n_positive_numbers<const N: usize, T>(self, f: impl Fn([u32; N]) -> T) -> Vec<T> {
+        self.n_positive_numbers::<N>().into_iter().map(f).collect()
     }
 
     pub fn with_regex<T>(

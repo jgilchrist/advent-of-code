@@ -5,8 +5,8 @@ use std::env;
 use std::error::Error;
 use std::time::{Duration, Instant};
 
-use console::style;
 use crate::input::Input;
+use console::style;
 
 const USAGE: &str = "usage:\n  * [day] - run a day's solution\n  * all - run all the year's solutions\n  * progress - see the progress for the year";
 
@@ -75,8 +75,10 @@ fn run_solution<TYear: AocYear, TSln: AocSolution, const NDAY: u32>() {
     match TSln::PART1_SOLUTION {
         SolutionStatus::Solved(_) | SolutionStatus::Wip => {
             if has_test_input {
-                let part1_solution_on_test_input =
-                    TSln::part1(&TSln::process_input(Input::new(TSln::TEST_INPUT.to_string()))).into();
+                let part1_solution_on_test_input = TSln::part1(&TSln::process_input(Input::new(
+                    TSln::TEST_INPUT.to_string(),
+                )))
+                .into();
                 println!("Test input: {part1_solution_on_test_input}");
             }
 
@@ -120,8 +122,10 @@ fn run_solution<TYear: AocYear, TSln: AocSolution, const NDAY: u32>() {
     match TSln::PART2_SOLUTION {
         SolutionStatus::Solved(_) | SolutionStatus::Wip => {
             if has_test_input {
-                let part2_solution_on_test_input =
-                    TSln::part2(&TSln::process_input(Input::new(TSln::TEST_INPUT.to_string()))).into();
+                let part2_solution_on_test_input = TSln::part2(&TSln::process_input(Input::new(
+                    TSln::TEST_INPUT.to_string(),
+                )))
+                .into();
                 println!("Test input: {part2_solution_on_test_input}");
             }
 

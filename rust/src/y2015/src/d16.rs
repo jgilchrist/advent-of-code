@@ -54,28 +54,25 @@ fn get_criteria(line: &str, name: &str) -> Option<u32> {
 
 impl AocSolution for Day16 {
     type Input = Vec<Sue>;
-    fn process_input(input: &str) -> Self::Input {
-        input
-            .lines()
-            .map(|l| {
-                let (sue_str, criteria_str) = l.split_once(": ").unwrap();
-                let [number] = inputs::n_positive_numbers::<1>(sue_str);
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().map(|l| {
+            let (sue_str, criteria_str) = l.split_once(": ").unwrap();
+            let [number] = inputs::n_positive_numbers::<1>(sue_str);
 
-                Sue {
-                    number,
-                    children: get_criteria(criteria_str, "children"),
-                    cats: get_criteria(criteria_str, "cats"),
-                    samoyeds: get_criteria(criteria_str, "samoyeds"),
-                    pomeranians: get_criteria(criteria_str, "pomeranians"),
-                    akitas: get_criteria(criteria_str, "akitas"),
-                    vizslas: get_criteria(criteria_str, "vizslas"),
-                    goldfish: get_criteria(criteria_str, "goldfish"),
-                    trees: get_criteria(criteria_str, "trees"),
-                    cars: get_criteria(criteria_str, "cars"),
-                    perfumes: get_criteria(criteria_str, "perfumes"),
-                }
-            })
-            .collect()
+            Sue {
+                number,
+                children: get_criteria(criteria_str, "children"),
+                cats: get_criteria(criteria_str, "cats"),
+                samoyeds: get_criteria(criteria_str, "samoyeds"),
+                pomeranians: get_criteria(criteria_str, "pomeranians"),
+                akitas: get_criteria(criteria_str, "akitas"),
+                vizslas: get_criteria(criteria_str, "vizslas"),
+                goldfish: get_criteria(criteria_str, "goldfish"),
+                trees: get_criteria(criteria_str, "trees"),
+                cars: get_criteria(criteria_str, "cars"),
+                perfumes: get_criteria(criteria_str, "perfumes"),
+            }
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(103);

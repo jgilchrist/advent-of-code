@@ -47,7 +47,7 @@ fn count_numbers_ignoring_red(json: &Json) -> i32 {
     }
 }
 
-fn parse_number(s: &mut Peekable<Chars>) -> Json {
+fn parse_number(s: &mut Peekable<impl Iterator<Item = char>>) -> Json {
     Json::Number(
         s.peeking_take_while(|c| c.is_ascii_digit() || *c == '-')
             .collect::<String>()
@@ -56,7 +56,7 @@ fn parse_number(s: &mut Peekable<Chars>) -> Json {
     )
 }
 
-fn parse_string(s: &mut Peekable<Chars>) -> Json {
+fn parse_string(s: &mut Peekable<impl Iterator<Item = char>>) -> Json {
     // Consume the initial "
     assert_eq!(s.next(), Some('"'));
 
@@ -68,7 +68,7 @@ fn parse_string(s: &mut Peekable<Chars>) -> Json {
     Json::String(result)
 }
 
-fn parse_array(s: &mut Peekable<Chars>) -> Json {
+fn parse_array(s: &mut Peekable<impl Iterator<Item = char>>) -> Json {
     // Consume the initial [
     assert_eq!(s.next(), Some('['));
 
@@ -87,7 +87,7 @@ fn parse_array(s: &mut Peekable<Chars>) -> Json {
     Json::Array(values)
 }
 
-fn parse_object(s: &mut Peekable<Chars>) -> Json {
+fn parse_object(s: &mut Peekable<impl Iterator<Item = char>>) -> Json {
     // Consume the initial {
     assert_eq!(s.next(), Some('{'));
 
@@ -116,7 +116,7 @@ fn parse_object(s: &mut Peekable<Chars>) -> Json {
     Json::Object(map)
 }
 
-fn parse_json(s: &mut Peekable<Chars>) -> Json {
+fn parse_json(s: &mut Peekable<impl Iterator<Item = char>>) -> Json {
     match s.peek().unwrap() {
         c if c.is_ascii_digit() => parse_number(s),
         '-' => parse_number(s),
@@ -129,8 +129,8 @@ fn parse_json(s: &mut Peekable<Chars>) -> Json {
 
 impl AocSolution for Day12 {
     type Input = Json;
-    fn process_input(input: &str) -> Self::Input {
-        let mut chars = input.chars().peekable();
+    fn process_input(input: Input) -> Self::Input {
+        let mut chars = input.chars().into_iter().peekable();
         parse_json(&mut chars)
     }
 

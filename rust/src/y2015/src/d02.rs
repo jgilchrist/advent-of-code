@@ -51,7 +51,6 @@ impl AocSolution for Day02 {
                 width,
                 height,
             })
-            .raw()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1586300);
