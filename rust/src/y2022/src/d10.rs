@@ -31,17 +31,17 @@ fn get_all_xs(instructions: &[Instruction]) -> Vec<i32> {
 impl AocSolution for Day10 {
     type Input = Vec<Instruction>;
     fn process_input(input: Input) -> Self::Input {
-        input
-            .lines()
-            .map(|l| {
-                if l == "noop" {
-                    Instruction::Noop
-                } else {
-                    let [n] = inputs::n_numbers(l);
-                    Instruction::Addx(n)
-                }
-            })
-            .collect()
+        input.lines().map(|l| {
+            // TODO
+            let l = l.raw();
+
+            if l == "noop" {
+                Instruction::Noop
+            } else {
+                let [n] = inputs::n_numbers(&l);
+                Instruction::Addx(n)
+            }
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(14320);

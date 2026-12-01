@@ -55,16 +55,14 @@ fn can_be_true(def: &(u64, Vec<u32>), allowed_operators: &[Operator]) -> bool {
 impl AocSolution for Day07 {
     type Input = Vec<(u64, Vec<u32>)>;
     fn process_input(input: Input) -> Self::Input {
-        input
-            .lines()
-            .map(|l| {
-                let (result, components) = l.split_once(": ").unwrap();
+        input.lines().map(|l| {
+            // TODO
+            let (result, components) = l.split_once(": ");
 
-                let result = result.parse::<u64>().unwrap();
-                let components = inputs::positive_numbers(components);
-                (result, components)
-            })
-            .collect::<Vec<_>>()
+            let result = result.raw().parse::<u64>().unwrap();
+            let components = inputs::positive_numbers(&components.raw());
+            (result, components)
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1430271835320i64);
