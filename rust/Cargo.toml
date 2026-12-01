@@ -8,10 +8,10 @@ edition = "2024"
 rust-version = "1.100.0"
 
 [workspace.dependencies]
-console = "0.16.1"
-regex = "1.12.2"
-itertools = "0.14.0"
-md5 = "0.8.0"
+console = "0.16.6"
+regex = "1.13.2"
+itertools = "0.15.0"
+md5 = "0.8.1"
 
 [workspace.lints.clippy]
 pedantic = { level = "warn", priority = -1 }
