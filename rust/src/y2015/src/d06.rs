@@ -11,38 +11,25 @@ pub enum Command {
     Toggle,
 }
 
-pub trait CapturesExtensions {
-    fn next_square(&mut self) -> Square;
-}
-
-impl CapturesExtensions for Captures<'_> {
-    fn next_square(&mut self) -> Square {
-        Square::new(
-            (self.next_i32(), self.next_i32()),
-            (self.next_i32(), self.next_i32()),
-        )
-    }
-}
-
 impl AocSolution for Day06 {
     type Input = Vec<(Square, Command)>;
     fn process_input(input: Input) -> Self::Input {
-        let next_square = |c: Captures| -> {
-            
-        }
-        
+        let next_square = |mut c: inputs::Captures| -> Square {
+            Square::new((c.next_i32(), c.next_i32()), (c.next_i32(), c.next_i32()))
+        };
+
         input.lines().with_regexes(vec![
             (
                 r"turn on (\d+),(\d+) through (\d+),(\d+)",
-                Box::new(move |mut c| (c.next_square(), Command::TurnOn)),
+                Box::new(move |mut c| (next_square(c), Command::TurnOn)),
             ),
             (
                 r"turn off (\d+),(\d+) through (\d+),(\d+)",
-                Box::new(move |mut c| (c.next_square(), Command::TurnOff)),
+                Box::new(move |mut c| (next_square(c), Command::TurnOff)),
             ),
             (
                 r"toggle (\d+),(\d+) through (\d+),(\d+)",
-                Box::new(move |mut c| (c.next_square(), Command::Toggle)),
+                Box::new(move |mut c| (next_square(c), Command::Toggle)),
             ),
         ])
     }

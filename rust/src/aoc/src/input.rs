@@ -1,5 +1,4 @@
 use regex::Regex;
-use std::str::FromStr;
 use utils::inputs::Captures;
 
 pub struct Input {
@@ -42,7 +41,7 @@ impl<T> InputLines<T> {
     }
 }
 
-type TransformFn<T> = Box<dyn Fn(Captures) -> T>;
+type TransformFn<T> = Box<dyn Fn(&mut Captures) -> T>;
 
 impl InputLines<String> {
     pub fn n_positive_numbers<const N: usize>(self) -> Vec<[u32; N]> {
@@ -82,8 +81,9 @@ impl InputLines<String> {
             .map(|l| {
                 let regexes: &[(Regex, TransformFn<T>)] = &compiled_regexes;
                 for (regex, transform_fn) in regexes {
-                    if let Some(captures) = regex.captures(l) {
-                        return transform_fn(Captures::new(captures));
+                    if let Some(captures) = regex.captures(&l) {
+                        let mut c = Captures::new(captures);
+                        return transform_fn(&mut c);
                     }
                 }
 
