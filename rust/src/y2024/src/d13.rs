@@ -36,7 +36,9 @@ type Equation = (i64, i64, i64);
 impl AocSolution for Day13 {
     type Input = Vec<(Equation, Equation)>;
     fn process_input(input: Input) -> Self::Input {
+        // TODO
         input
+            .raw()
             .split("\n\n")
             .map(|problem| {
                 let mut lines = problem.lines();
