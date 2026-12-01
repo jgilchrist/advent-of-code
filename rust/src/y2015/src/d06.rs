@@ -15,7 +15,7 @@ pub trait CapturesExtensions {
     fn next_square(&mut self) -> Square;
 }
 
-impl CapturesExtensions for inputs::Captures<'_> {
+impl CapturesExtensions for Captures<'_> {
     fn next_square(&mut self) -> Square {
         Square::new(
             (self.next_i32(), self.next_i32()),
@@ -26,24 +26,25 @@ impl CapturesExtensions for inputs::Captures<'_> {
 
 impl AocSolution for Day06 {
     type Input = Vec<(Square, Command)>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::transform_lines(
-            input,
-            vec![
-                (
-                    r"turn on (\d+),(\d+) through (\d+),(\d+)",
-                    Box::new(move |mut c| (c.next_square(), Command::TurnOn)),
-                ),
-                (
-                    r"turn off (\d+),(\d+) through (\d+),(\d+)",
-                    Box::new(move |mut c| (c.next_square(), Command::TurnOff)),
-                ),
-                (
-                    r"toggle (\d+),(\d+) through (\d+),(\d+)",
-                    Box::new(move |mut c| (c.next_square(), Command::Toggle)),
-                ),
-            ],
-        )
+    fn process_input(input: Input) -> Self::Input {
+        let next_square = |c: Captures| -> {
+            
+        }
+        
+        input.lines().with_regexes(vec![
+            (
+                r"turn on (\d+),(\d+) through (\d+),(\d+)",
+                Box::new(move |mut c| (c.next_square(), Command::TurnOn)),
+            ),
+            (
+                r"turn off (\d+),(\d+) through (\d+),(\d+)",
+                Box::new(move |mut c| (c.next_square(), Command::TurnOff)),
+            ),
+            (
+                r"toggle (\d+),(\d+) through (\d+),(\d+)",
+                Box::new(move |mut c| (c.next_square(), Command::Toggle)),
+            ),
+        ])
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(400410);

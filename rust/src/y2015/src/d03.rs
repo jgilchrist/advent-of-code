@@ -7,18 +7,14 @@ pub struct Day03;
 
 impl AocSolution for Day03 {
     type Input = Vec<CardinalDirection>;
-    fn process_input(input: &str) -> Self::Input {
-        input
-            .trim()
-            .chars()
-            .map(|c| match c {
-                '^' => CardinalDirection::North,
-                'v' => CardinalDirection::South,
-                '<' => CardinalDirection::West,
-                '>' => CardinalDirection::East,
-                _ => unreachable!(),
-            })
-            .collect()
+    fn process_input(input: Input) -> Self::Input {
+        input.with_chars(|c| match c {
+            '^' => CardinalDirection::North,
+            'v' => CardinalDirection::South,
+            '<' => CardinalDirection::West,
+            '>' => CardinalDirection::East,
+            _ => unreachable!(),
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2565);

@@ -43,16 +43,15 @@ fn ribbon_length_required(
 
 impl AocSolution for Day02 {
     type Input = Vec<Present>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
-            .map(utils::inputs::n_positive_numbers)
-            .map(|[length, width, height]| Present {
+            .with_n_positive_numbers(|[length, width, height]| Present {
                 length,
                 width,
                 height,
             })
-            .collect()
+            .raw()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1586300);

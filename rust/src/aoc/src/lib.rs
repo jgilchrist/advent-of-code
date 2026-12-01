@@ -1,12 +1,14 @@
 #![feature(const_trait_impl, const_convert)]
 
 mod progress;
+mod input;
 mod runner;
 
 pub mod prelude {
-    pub use crate::{AocSolution, Solution, SolutionStatus, solution, solution_from_python};
+    pub use crate::{AocSolution, Input, Solution, SolutionStatus, solution, solution_from_python};
 }
 
+pub use crate::input::Input;
 pub use self::progress::print_year_progress;
 pub use self::runner::main;
 
@@ -112,7 +114,7 @@ pub trait AocSolution {
     const TEST_INPUT: &'static str = "";
 
     type Input;
-    fn process_input(input: &str) -> Self::Input;
+    fn process_input(input: Input) -> Self::Input;
 
     const PART1_SOLUTION: SolutionStatus;
     fn part1(i: &Self::Input) -> impl Into<Solution>;
@@ -126,7 +128,7 @@ impl AocSolution for Unsolved {
     const IS_SOLVED: bool = false;
 
     type Input = ();
-    fn process_input(_: &str) -> Self::Input {}
+    fn process_input(_: Input) -> Self::Input {}
 
     const PART1_SOLUTION: SolutionStatus = SolutionStatus::Unsolved;
     fn part1((): &Self::Input) -> impl Into<Solution> {

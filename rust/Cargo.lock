@@ -16,6 +16,8 @@ name = "aoc"
 version = "1.0.0"
 dependencies = [
  "console",
+ "regex",
+ "utils",
 ]
 
 [[package]]
