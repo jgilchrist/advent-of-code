@@ -62,7 +62,7 @@ fn run_input(
 impl AocSolution for Day02 {
     type Input = Vec<Vec<CardinalDirection>>;
     fn process_input(input: Input) -> Self::Input {
-        input.lines().map(get_instructions_from_line).collect()
+        input.lines().map(get_instructions_from_line)
     }
 
     const PART1_SOLUTION: SolutionStatus = solution("78293");

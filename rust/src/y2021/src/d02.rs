@@ -25,7 +25,7 @@ fn parse_instruction(l: &str) -> Instruction {
 impl AocSolution for Day02 {
     type Input = Vec<Instruction>;
     fn process_input(input: Input) -> Self::Input {
-        input.lines().map(parse_instruction).collect()
+        input.lines().map(parse_instruction)
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1924923);

@@ -20,7 +20,7 @@ fn count_valid_triangles(ts: &[Triangle]) -> usize {
 impl AocSolution for Day03 {
     type Input = Vec<[u32; 3]>;
     fn process_input(input: Input) -> Self::Input {
-        input.lines().map(inputs::n_positive_numbers).collect()
+        input.lines().n_positive_numbers()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1050);

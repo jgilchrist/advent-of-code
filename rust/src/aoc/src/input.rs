@@ -68,8 +68,8 @@ impl<T> InputLines<T> {
 }
 
 impl InputLines<String> {
-    pub fn map<T>(self, f: impl Fn(String) -> T) -> Vec<T> {
-        self.lines.into_iter().map(f).collect()
+    pub fn map<T>(self, f: impl Fn(&str) -> T) -> Vec<T> {
+        self.lines.into_iter().map(|l| f(&l)).collect()
     }
 
     pub fn n_numbers<const N: usize>(self) -> Vec<[i32; N]> {
