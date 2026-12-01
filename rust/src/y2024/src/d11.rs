@@ -35,7 +35,8 @@ impl AocSolution for Day11 {
     fn process_input(input: Input) -> Self::Input {
         let mut map = Map::new();
 
-        for n in inputs::positive_numbers(input) {
+        // TODO
+        for n in inputs::positive_numbers(&input.raw()) {
             *map.entry(u64::from(n)).or_insert(0) += 1;
         }
 

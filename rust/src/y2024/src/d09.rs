@@ -66,11 +66,7 @@ impl AocSolution for Day09 {
     fn process_input(input: Input) -> Self::Input {
         let mut drive = Vec::new();
 
-        let mut numbers = input
-            .trim()
-            .chars()
-            .map(|c| c.to_digit(10).unwrap())
-            .collect::<Vec<u32>>();
+        let mut numbers = input.with_chars(|c| c.to_digit(10).unwrap());
 
         // Add one last fake 'empty block' so that array_chunks has something to pair the last file with
         // otherwise it will be skipped
