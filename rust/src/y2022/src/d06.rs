@@ -18,7 +18,7 @@ where
 impl AocSolution for Day06 {
     type Input = Vec<char>;
     fn process_input(input: Input) -> Self::Input {
-        input.chars().collect()
+        input.chars()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1766);

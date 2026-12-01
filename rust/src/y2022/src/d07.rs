@@ -25,7 +25,9 @@ pub struct DirectoryEntry {
 
 type FileSystem = Map<DirectoryName, DirectoryEntry>;
 
-fn parse_commands(i: &str) -> Vec<Command> {
+fn parse_commands(i: Input) -> Vec<Command> {
+    // TODO
+    let i = i.raw();
     i.split("$ ")
         .filter(|l| !l.is_empty())
         .map(|l| l.trim())
