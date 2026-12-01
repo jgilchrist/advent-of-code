@@ -28,7 +28,7 @@ impl AocSolution for Day08 {
             let node_positions = grid.cells_matching(|c| *c == Some(frequency));
 
             // For each pair of nodes...
-            for (&node_a, &node_b) in node_positions.iter().tuple_combinations() {
+            for [&node_a, &node_b] in node_positions.iter().array_combinations() {
                 let dist = node_a - node_b;
 
                 let antinode_1 = node_a + dist;
@@ -60,7 +60,7 @@ impl AocSolution for Day08 {
             let node_positions = grid.cells_matching(|c| *c == Some(frequency));
 
             // For each pair of nodes...
-            for (&node_a, &node_b) in node_positions.iter().tuple_combinations() {
+            for [&node_a, &node_b] in node_positions.iter().array_combinations() {
                 let dist = node_a - node_b;
 
                 let mut antinode_1 = node_a;

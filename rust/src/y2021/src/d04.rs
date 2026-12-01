@@ -74,7 +74,7 @@ impl AocSolution for Day04 {
             if line.is_empty() {
                 let board = Board::new(board_lines.clone());
                 boards.push(board);
-                board_lines = vec![];
+                board_lines.clear();
             } else {
                 let line_numbers = line
                     .split_whitespace()
