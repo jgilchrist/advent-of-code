@@ -95,7 +95,7 @@ impl PartialOrd for Value {
 
 impl AocSolution for Day13 {
     type Input = Vec<(Value, Value)>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .split("\n\n")
             .map(|pairs| {

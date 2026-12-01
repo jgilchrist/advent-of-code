@@ -11,7 +11,7 @@ fn number_of_positive_diffs(ns: &[i32]) -> usize {
 
 impl AocSolution for Day01 {
     type Input = Vec<i32>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input.lines().map(|l| l.parse::<i32>().unwrap()).collect()
     }
 

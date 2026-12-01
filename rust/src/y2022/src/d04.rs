@@ -25,7 +25,7 @@ impl Range {
 
 impl AocSolution for Day04 {
     type Input = Vec<(Range, Range)>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
             .map(|l| {

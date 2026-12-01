@@ -16,7 +16,7 @@ fn priority_of(c: char) -> u32 {
 
 impl AocSolution for Day03 {
     type Input = Vec<Rucksack>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
             .map(|l| {

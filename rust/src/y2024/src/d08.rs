@@ -6,7 +6,7 @@ pub struct Day08;
 
 impl AocSolution for Day08 {
     type Input = Grid<Option<char>>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         inputs::grid_of::<char>(input).map_cells(|_, c| if *c == '.' { None } else { Some(*c) })
     }
 

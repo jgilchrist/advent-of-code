@@ -23,7 +23,7 @@ fn top_crates(crates: &[Stack]) -> String {
 
 impl AocSolution for Day05 {
     type Input = (Vec<Stack>, Vec<Move>);
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         let (crates_initial_state, moves) = input.split_once("\n\n").unwrap();
 
         let crates = crates_initial_state

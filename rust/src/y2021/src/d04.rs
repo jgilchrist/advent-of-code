@@ -62,7 +62,7 @@ impl Board {
 
 impl AocSolution for Day04 {
     type Input = (Vec<u32>, Vec<Board>);
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         let mut file = input.lines();
 
         let bingo_numbers = inputs::comma_separated::<u32>(file.next().unwrap());

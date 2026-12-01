@@ -85,7 +85,7 @@ fn desired_play(them: Play, my_desired_result: PlayResult) -> Play {
 
 impl AocSolution for Day02 {
     type Input = Vec<(char, char)>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
             .map(|l| l.chars().collect::<Vec<_>>())

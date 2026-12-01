@@ -16,7 +16,7 @@ impl Game {
 
 impl AocSolution for Day04 {
     type Input = Vec<Game>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         inputs::lines(input)
             .iter()
             .map(|line| {

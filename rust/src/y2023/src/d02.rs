@@ -18,7 +18,7 @@ pub struct Game {
 
 impl AocSolution for Day02 {
     type Input = Vec<Game>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         let lines = inputs::lines(input);
 
         lines

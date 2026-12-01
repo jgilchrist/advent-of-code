@@ -73,7 +73,7 @@ fn parse_line(s: &str) -> Line {
 
 impl AocSolution for Day05 {
     type Input = Vec<Line>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input.lines().map(parse_line).collect()
     }
 

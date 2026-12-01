@@ -6,7 +6,7 @@ pub struct Day09;
 
 impl AocSolution for Day09 {
     type Input = Vec<CardinalDirection>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
             .flat_map(|l| {

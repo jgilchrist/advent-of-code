@@ -30,7 +30,7 @@ fn get_all_xs(instructions: &[Instruction]) -> Vec<i32> {
 
 impl AocSolution for Day10 {
     type Input = Vec<Instruction>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
             .map(|l| {

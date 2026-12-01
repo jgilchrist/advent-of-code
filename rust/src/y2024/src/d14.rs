@@ -43,7 +43,7 @@ fn mean(ns: &[f64]) -> f64 {
 
 impl AocSolution for Day14 {
     type Input = Vec<Robot>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
             .map(|l| {

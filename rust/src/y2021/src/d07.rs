@@ -18,7 +18,7 @@ fn abs_difference(a: u64, b: u64) -> u64 {
 
 impl AocSolution for Day07 {
     type Input = Vec<u64>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         inputs::comma_separated::<u64>(input)
     }
 

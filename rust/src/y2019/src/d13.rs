@@ -4,8 +4,8 @@ pub struct Day13;
 
 impl AocSolution for Day13 {
     type Input = String;
-    fn process_input(input: &str) -> Self::Input {
-        input.lines().collect()
+    fn process_input(input: Input) -> Self::Input {
+        input.raw()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution_from_python(315);

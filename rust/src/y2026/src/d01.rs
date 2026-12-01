@@ -5,8 +5,12 @@ pub struct Day01;
 
 impl AocSolution for Day01 {
     type Input = Vec<u32>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::positive_numbers(&input.lines().collect::<Vec<_>>().join(" "))
+    fn process_input(input: Input) -> Self::Input {
+        input
+            .lines()
+            .with_n_positive_numbers(|[n]| n)
+            .into_iter()
+            .collect()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(392977760);

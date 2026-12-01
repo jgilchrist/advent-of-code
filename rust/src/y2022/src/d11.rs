@@ -43,7 +43,7 @@ impl Monkey {
 
 impl AocSolution for Day11 {
     type Input = Map<MonkeyId, (Monkey, Vec<u64>)>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input.split("\n\n").map(parse_monkey).collect()
     }
 

@@ -63,7 +63,7 @@ fn checksum(drive: &[Option<u32>]) -> u64 {
 
 impl AocSolution for Day09 {
     type Input = Vec<Option<u32>>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         let mut drive = Vec::new();
 
         let mut numbers = input

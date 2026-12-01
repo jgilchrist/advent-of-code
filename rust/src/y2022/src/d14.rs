@@ -12,7 +12,7 @@ const SAND_SPAWN_POS: Vec2 = Vec2::new(500, 0);
 
 impl AocSolution for Day14 {
     type Input = (Set<Vec2>, i32);
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         let occupied_cells: Set<Vec2> = input.lines().flat_map(get_points_in_line).collect();
         let floor_position = occupied_cells.iter().map(|v| v.y).max().unwrap() + 2;
 

@@ -7,7 +7,7 @@ pub struct Day05;
 impl AocSolution for Day05 {
     type Input = (Vec<[u32; 2]>, Vec<Vec<u32>>);
 
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         let (rules, updates) = input.split_once("\n\n").unwrap();
 
         let rules = rules

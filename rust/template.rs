@@ -5,7 +5,7 @@ pub struct DayDAY;
 
 impl AocSolution for DayDAY {
     type Input = String;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input.to_owned()
     }
 

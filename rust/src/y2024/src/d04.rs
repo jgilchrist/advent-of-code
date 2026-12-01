@@ -7,7 +7,7 @@ pub struct Day04;
 
 impl AocSolution for Day04 {
     type Input = Grid<char>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         inputs::grid_of::<char>(input)
     }
 

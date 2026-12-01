@@ -54,7 +54,7 @@ fn can_be_true(def: &(u64, Vec<u32>), allowed_operators: &[Operator]) -> bool {
 
 impl AocSolution for Day07 {
     type Input = Vec<(u64, Vec<u32>)>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
             .map(|l| {

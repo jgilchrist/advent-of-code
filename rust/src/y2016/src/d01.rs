@@ -30,7 +30,7 @@ fn run_instruction(state: &State, instruction: &Instruction) -> (State, Vec<Vec2
 
 impl AocSolution for Day01 {
     type Input = Vec<Instruction>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .trim()
             .split(", ")

@@ -129,7 +129,7 @@ fn directory_size(directory: &str, filesystem: &FileSystem) -> u64 {
 
 impl AocSolution for Day07 {
     type Input = Map<DirectoryName, u64>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         let commands = parse_commands(input);
         let filesystem = build_filesystem(&commands);
 

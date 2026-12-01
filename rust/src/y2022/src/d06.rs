@@ -17,7 +17,7 @@ where
 
 impl AocSolution for Day06 {
     type Input = Vec<char>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input.chars().collect()
     }
 
