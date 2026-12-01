@@ -25,8 +25,8 @@ impl AocSolution for Day19 {
         let (rules, initial_state) = input.split_once("\n\n");
 
         let rules = rules.lines().map(|l| {
-            let (before, after) = l.split_once(" => ").unwrap();
-            Rule(before.to_owned(), after.to_owned())
+            let (before, after) = l.split_once(" => ");
+            Rule(before.raw(), after.raw())
         });
 
         (rules, initial_state.raw())

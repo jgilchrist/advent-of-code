@@ -20,7 +20,10 @@ impl AocSolution for Day02 {
     type Input = Vec<Game>;
     fn process_input(input: Input) -> Self::Input {
         input.lines().map(|l| {
-            let (game_prefix, l) = l.split_once(':').unwrap();
+            // TODO: More InputAtom
+            let (game_prefix, l) = l.split_once(":");
+            let game_prefix = game_prefix.raw();
+            let l = l.raw();
 
             let id = game_prefix
                 .strip_prefix("Game ")

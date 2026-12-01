@@ -22,8 +22,9 @@ impl Map {
     }
 }
 
-fn get_instructions_from_line(line: &str) -> Vec<CardinalDirection> {
+fn get_instructions_from_line(line: Input) -> Vec<CardinalDirection> {
     line.chars()
+        .into_iter()
         .map(|c| match c {
             'U' => CardinalDirection::North,
             'D' => CardinalDirection::South,

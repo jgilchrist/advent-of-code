@@ -8,7 +8,8 @@ pub enum Instruction {
     Forward(u32),
 }
 
-fn parse_instruction(l: &str) -> Instruction {
+fn parse_instruction(l: Input) -> Instruction {
+    let l = l.raw();
     let mut items = l.split_whitespace();
     let instruction = items.next().unwrap();
 
