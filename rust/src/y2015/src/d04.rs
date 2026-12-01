@@ -17,8 +17,8 @@ fn all_hashes(input: &str) -> impl Iterator<Item = String> + '_ {
 
 impl AocSolution for Day04 {
     type Input = String;
-    fn process_input(input: &str) -> Self::Input {
-        input.trim().to_owned()
+    fn process_input(input: Input) -> Self::Input {
+        input.raw()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(346386);

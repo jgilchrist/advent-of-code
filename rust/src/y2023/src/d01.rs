@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use utils::prelude::*;
 
 pub struct Day01;
 
@@ -27,17 +26,19 @@ fn to_digit(s: &str) -> u32 {
 }
 
 impl AocSolution for Day01 {
-    type Input = String;
-    fn process_input(input: &str) -> Self::Input {
-        input.trim().to_string()
+    type Input = Input;
+    fn process_input(input: Input) -> Self::Input {
+        input
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(55208);
     fn part1(input: &Self::Input) -> impl Into<Solution> {
-        let lines = inputs::lines(input)
-            .iter()
-            .map(|l| l.chars().filter_map(|c| c.to_digit(10)).collect::<Vec<_>>())
-            .collect::<Vec<_>>();
+        let lines = input.lines().map(|l| {
+            l.chars()
+                .into_iter()
+                .filter_map(|c| c.to_digit(10))
+                .collect::<Vec<_>>()
+        });
 
         let relevant_digits = lines
             .iter()
@@ -51,10 +52,9 @@ impl AocSolution for Day01 {
 
     const PART2_SOLUTION: SolutionStatus = solution(54578);
     fn part2(input: &Self::Input) -> impl Into<Solution> {
-        let forward_captures = inputs::match_per_line(input, DIGITS_REGEX)
-            .map(|mut l| l.next_string())
-            .map(|s| to_digit(&s))
-            .collect::<Vec<_>>();
+        let forward_captures = input
+            .lines()
+            .with_regex(DIGITS_REGEX, |c| to_digit(&c.next_string()));
 
         let reverse_regex = DIGITS_REGEX
             .chars()
@@ -65,15 +65,18 @@ impl AocSolution for Day01 {
             .replace('@', ")")
             .replace("d\\", "\\d");
 
-        let reversed_input = inputs::lines(input)
-            .iter()
-            .map(|l| l.chars().rev().collect::<String>())
-            .collect::<Vec<_>>()
+        let reversed_input = input
+            .lines()
+            .map(|l| l.chars().into_iter().rev().collect::<String>())
             .join("\n");
 
-        let backward_captures = inputs::match_per_line(&reversed_input, &reverse_regex)
-            .map(|mut l| l.next_string().chars().rev().collect::<String>())
-            .map(|s| to_digit(&s));
+        let backward_captures =
+            Input::new(&reversed_input)
+                .lines()
+                .with_regex(&reverse_regex, |c| {
+                    let s = c.next_string().chars().rev().collect::<String>();
+                    to_digit(&s)
+                });
 
         forward_captures
             .iter()

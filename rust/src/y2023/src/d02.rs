@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use utils::prelude::*;
 
 pub struct Day02;
 
@@ -18,38 +17,35 @@ pub struct Game {
 
 impl AocSolution for Day02 {
     type Input = Vec<Game>;
-    fn process_input(input: &str) -> Self::Input {
-        let lines = inputs::lines(input);
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().map(|l| {
+            let (game_prefix, l) = l.split_once(":");
 
-        lines
-            .iter()
-            .map(|l| {
-                let (game_prefix, l) = l.split_once(':').unwrap();
+            let id = game_prefix
+                .raw()
+                .strip_prefix("Game ")
+                .unwrap()
+                .parse::<u32>()
+                .unwrap();
 
-                let id = game_prefix
-                    .strip_prefix("Game ")
-                    .unwrap()
-                    .parse::<u32>()
-                    .unwrap();
+            let reveals = l.split(";").map(|g| {
+                let red = g
+                    .with_possible_match(r"(\d+) red", |m| m.next_u32())
+                    .unwrap_or(0);
 
-                let reveals = l
-                    .split(';')
-                    .map(|g| {
-                        let red_matches = inputs::match_in_string(g, r"(\d+) red");
-                        let blue_matches = inputs::match_in_string(g, r"(\d+) blue");
-                        let green_matches = inputs::match_in_string(g, r"(\d+) green");
+                let blue = g
+                    .with_possible_match(r"(\d+) blue", |m| m.next_u32())
+                    .unwrap_or(0);
 
-                        let red = red_matches.map_or(0, |mut m| m.next_u32());
-                        let green = green_matches.map_or(0, |mut m| m.next_u32());
-                        let blue = blue_matches.map_or(0, |mut m| m.next_u32());
+                let green = g
+                    .with_possible_match(r"(\d+) green", |m| m.next_u32())
+                    .unwrap_or(0);
 
-                        Cubes { red, green, blue }
-                    })
-                    .collect::<Vec<_>>();
+                Cubes { red, green, blue }
+            });
 
-                Game { id, reveals }
-            })
-            .collect::<Vec<_>>()
+            Game { id, reveals }
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2776);

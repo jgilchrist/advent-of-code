@@ -53,28 +53,25 @@ impl Line {
     }
 }
 
-fn parse_point(s: &str) -> Vec2 {
-    let xy: Vec<_> = s.split(',').collect();
-
-    let (x, y) = (xy[0].parse::<i32>().unwrap(), xy[1].parse::<i32>().unwrap());
-
+fn parse_point(s: &Input) -> Vec2 {
+    let (x, y) = s.split_once(",");
+    let x = x.parse::<i32>();
+    let y = y.parse::<i32>();
     Vec2 { x, y }
 }
 
-fn parse_line(s: &str) -> Line {
-    let points: Vec<_> = s.split(" -> ").collect();
-    let (p1, p2) = (points[0], points[1]);
-
-    let p1 = parse_point(p1);
-    let p2 = parse_point(p2);
+fn parse_line(s: &Input) -> Line {
+    let (p1, p2) = s.split_once(" -> ");
+    let p1 = parse_point(&p1);
+    let p2 = parse_point(&p2);
 
     Line::new(p1, p2)
 }
 
 impl AocSolution for Day05 {
     type Input = Vec<Line>;
-    fn process_input(input: &str) -> Self::Input {
-        input.lines().map(parse_line).collect()
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().map(parse_line)
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(6267);

@@ -56,11 +56,10 @@ fn all_cookies(ingredients: &[Ingredient]) -> impl Iterator<Item = Cookie> + '_ 
 
 impl AocSolution for Day15 {
     type Input = Vec<Ingredient>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
-            .map(inputs::n_numbers)
-            .map(
+            .with_n_numbers(
                 |[capacity, durability, flavor, texture, calories]| Ingredient {
                     capacity,
                     durability,
@@ -69,7 +68,6 @@ impl AocSolution for Day15 {
                     calories,
                 },
             )
-            .collect()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(13882464);

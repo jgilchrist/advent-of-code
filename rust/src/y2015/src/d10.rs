@@ -24,8 +24,8 @@ fn compress_number(number: &str) -> String {
 
 impl AocSolution for Day10 {
     type Input = String;
-    fn process_input(input: &str) -> Self::Input {
-        input.trim().to_owned()
+    fn process_input(input: Input) -> Self::Input {
+        input.raw()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(252594);

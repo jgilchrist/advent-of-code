@@ -16,24 +16,21 @@ impl Game {
 
 impl AocSolution for Day04 {
     type Input = Vec<Game>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::lines(input)
-            .iter()
-            .map(|line| {
-                let (_, all_numbers) = line.split_once(": ").unwrap();
-                let (winning_numbers_str, our_numbers_str) = all_numbers.split_once(" | ").unwrap();
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().map(|line| {
+            let (_, all_numbers) = line.split_once(": ");
+            let (winning_numbers, our_numbers) = all_numbers.split_once(" | ");
 
-                let (winning_numbers, our_numbers) = (
-                    inputs::positive_numbers(winning_numbers_str),
-                    inputs::positive_numbers(our_numbers_str),
-                );
+            let (winning_numbers, our_numbers) = (
+                winning_numbers.positive_numbers(),
+                our_numbers.positive_numbers(),
+            );
 
-                Game {
-                    winning_numbers: Set::from_iter(winning_numbers),
-                    our_numbers: Set::from_iter(our_numbers),
-                }
-            })
-            .collect()
+            Game {
+                winning_numbers: Set::from_iter(winning_numbers),
+                our_numbers: Set::from_iter(our_numbers),
+            }
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(24175);

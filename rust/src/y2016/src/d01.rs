@@ -30,19 +30,15 @@ fn run_instruction(state: &State, instruction: &Instruction) -> (State, Vec<Vec2
 
 impl AocSolution for Day01 {
     type Input = Vec<Instruction>;
-    fn process_input(input: &str) -> Self::Input {
-        input
-            .trim()
-            .split(", ")
-            .map(|s| Instruction {
-                direction: match s.chars().next().unwrap() {
-                    'L' => TurnDirection::Anticlockwise,
-                    'R' => TurnDirection::Clockwise,
-                    _ => unreachable!(),
-                },
-                amount: s[1..].parse::<u8>().unwrap(),
-            })
-            .collect()
+    fn process_input(input: Input) -> Self::Input {
+        input.split(", ").map(|s| Instruction {
+            direction: match s.raw().chars().next().unwrap() {
+                'L' => TurnDirection::Anticlockwise,
+                'R' => TurnDirection::Clockwise,
+                _ => unreachable!(),
+            },
+            amount: s.raw()[1..].parse::<u8>().unwrap(),
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(252);

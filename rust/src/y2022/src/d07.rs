@@ -25,7 +25,8 @@ pub struct DirectoryEntry {
 
 type FileSystem = Map<DirectoryName, DirectoryEntry>;
 
-fn parse_commands(i: &str) -> Vec<Command> {
+fn parse_commands(i: &Input) -> Vec<Command> {
+    let i = i.raw();
     i.split("$ ")
         .filter(|l| !l.is_empty())
         .map(|l| l.trim())
@@ -129,8 +130,8 @@ fn directory_size(directory: &str, filesystem: &FileSystem) -> u64 {
 
 impl AocSolution for Day07 {
     type Input = Map<DirectoryName, u64>;
-    fn process_input(input: &str) -> Self::Input {
-        let commands = parse_commands(input);
+    fn process_input(input: Input) -> Self::Input {
+        let commands = parse_commands(&input);
         let filesystem = build_filesystem(&commands);
 
         filesystem

@@ -8,13 +8,12 @@ pub enum Instruction {
     Forward(u32),
 }
 
-fn parse_instruction(l: &str) -> Instruction {
-    let mut items = l.split_whitespace();
-    let instruction = items.next().unwrap();
+fn parse_instruction(l: &Input) -> Instruction {
+    let (instruction, amount) = l.split_once(" ");
+    let instruction = instruction.raw();
+    let amount = amount.parse::<u32>();
 
-    let amount = items.next().unwrap().parse::<u32>().unwrap();
-
-    match instruction {
+    match instruction.as_str() {
         "up" => Instruction::Up(amount),
         "down" => Instruction::Down(amount),
         "forward" => Instruction::Forward(amount),
@@ -24,8 +23,8 @@ fn parse_instruction(l: &str) -> Instruction {
 
 impl AocSolution for Day02 {
     type Input = Vec<Instruction>;
-    fn process_input(input: &str) -> Self::Input {
-        input.lines().map(parse_instruction).collect()
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().map(|i| parse_instruction(i))
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1924923);

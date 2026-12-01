@@ -22,8 +22,9 @@ impl Map {
     }
 }
 
-fn get_instructions_from_line(line: &str) -> Vec<CardinalDirection> {
+fn get_instructions_from_line(line: &Input) -> Vec<CardinalDirection> {
     line.chars()
+        .into_iter()
         .map(|c| match c {
             'U' => CardinalDirection::North,
             'D' => CardinalDirection::South,
@@ -61,8 +62,8 @@ fn run_input(
 
 impl AocSolution for Day02 {
     type Input = Vec<Vec<CardinalDirection>>;
-    fn process_input(input: &str) -> Self::Input {
-        input.lines().map(get_instructions_from_line).collect()
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().map(get_instructions_from_line)
     }
 
     const PART1_SOLUTION: SolutionStatus = solution("78293");

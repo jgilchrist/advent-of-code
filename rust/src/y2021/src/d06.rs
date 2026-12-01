@@ -50,8 +50,8 @@ impl PopulationMap {
 
 impl AocSolution for Day06 {
     type Input = PopulationMap;
-    fn process_input(input: &str) -> Self::Input {
-        let fish = inputs::comma_separated::<u8>(input);
+    fn process_input(input: Input) -> Self::Input {
+        let fish = input.comma_separated().parse::<u8>();
 
         let mut fish_counts: PopulationMap = PopulationMap::new();
         for f in fish {

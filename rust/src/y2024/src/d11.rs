@@ -32,10 +32,10 @@ fn next_state(state: &State) -> State {
 
 impl AocSolution for Day11 {
     type Input = State;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         let mut map = Map::new();
 
-        for n in inputs::positive_numbers(input) {
+        for n in input.positive_numbers() {
             *map.entry(u64::from(n)).or_insert(0) += 1;
         }
 

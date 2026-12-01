@@ -12,8 +12,13 @@ const SAND_SPAWN_POS: Vec2 = Vec2::new(500, 0);
 
 impl AocSolution for Day14 {
     type Input = (Set<Vec2>, i32);
-    fn process_input(input: &str) -> Self::Input {
-        let occupied_cells: Set<Vec2> = input.lines().flat_map(get_points_in_line).collect();
+    fn process_input(input: Input) -> Self::Input {
+        let occupied_cells: Set<Vec2> = input
+            .lines()
+            .map(get_points_in_line)
+            .into_iter()
+            .flatten()
+            .collect();
         let floor_position = occupied_cells.iter().map(|v| v.y).max().unwrap() + 2;
 
         (occupied_cells, floor_position)
@@ -93,13 +98,12 @@ fn simulate_sand(
     }
 }
 
-fn get_points_in_line(s: &str) -> Set<Vec2> {
+fn get_points_in_line(s: &Input) -> Set<Vec2> {
     s.split(" -> ")
         .map(|vertex| {
-            let [x, y] = inputs::n_positive_numbers(vertex);
-            Vec2::new(x as i32, y as i32)
+            let [x, y] = vertex.n_numbers();
+            Vec2::new(x, y)
         })
-        .collect::<Vec<_>>()
         .array_windows()
         .flat_map(|[v1, v2]| Line::new(*v1, *v2).points())
         .collect()

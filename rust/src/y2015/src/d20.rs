@@ -4,8 +4,8 @@ pub struct Day20;
 
 impl AocSolution for Day20 {
     type Input = u32;
-    fn process_input(input: &str) -> Self::Input {
-        input.trim().parse::<u32>().unwrap()
+    fn process_input(input: Input) -> Self::Input {
+        input.raw().parse::<u32>().unwrap()
     }
 
     // Originally attempted to solve with modulos, but it was slower than just

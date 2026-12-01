@@ -6,13 +6,13 @@ pub struct Day09;
 
 impl AocSolution for Day09 {
     type Input = Vec<CardinalDirection>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
-            .flat_map(|l| {
-                let (dir, amount) = l.split_once(' ').unwrap();
+            .map(|l| {
+                let (dir, amount) = l.split_once(" ");
 
-                let dir = match dir {
+                let dir = match dir.raw().as_str() {
                     "U" => CardinalDirection::North,
                     "D" => CardinalDirection::South,
                     "L" => CardinalDirection::West,
@@ -20,10 +20,12 @@ impl AocSolution for Day09 {
                     _ => unreachable!(),
                 };
 
-                let amount = amount.parse::<usize>().unwrap();
+                let amount = amount.parse::<usize>();
 
                 std::iter::repeat_n(dir, amount)
             })
+            .into_iter()
+            .flatten()
             .collect()
     }
 

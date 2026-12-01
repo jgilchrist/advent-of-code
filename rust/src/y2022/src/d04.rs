@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use utils::prelude::*;
 
 pub struct Day04;
 
@@ -25,14 +24,10 @@ impl Range {
 
 impl AocSolution for Day04 {
     type Input = Vec<(Range, Range)>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
-            .map(|l| {
-                let [s1, e1, s2, e2] = inputs::n_positive_numbers(l);
-                (Range(s1, e1), Range(s2, e2))
-            })
-            .collect()
+            .with_n_positive_numbers(|[s1, e1, s2, e2]| (Range(s1, e1), Range(s2, e2)))
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(602);

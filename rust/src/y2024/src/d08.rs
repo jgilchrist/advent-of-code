@@ -6,8 +6,10 @@ pub struct Day08;
 
 impl AocSolution for Day08 {
     type Input = Grid<Option<char>>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::grid_of::<char>(input).map_cells(|_, c| if *c == '.' { None } else { Some(*c) })
+    fn process_input(input: Input) -> Self::Input {
+        input
+            .grid::<char>()
+            .map_cells(|_, c| if *c == '.' { None } else { Some(*c) })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(303);

@@ -1,24 +1,16 @@
 use aoc::prelude::*;
 use std::cmp::Ordering;
-use utils::prelude::*;
 
 pub struct Day05;
 
 impl AocSolution for Day05 {
     type Input = (Vec<[u32; 2]>, Vec<Vec<u32>>);
 
-    fn process_input(input: &str) -> Self::Input {
-        let (rules, updates) = input.split_once("\n\n").unwrap();
+    fn process_input(input: Input) -> Self::Input {
+        let (rules, updates) = input.split_once("\n\n");
 
-        let rules = rules
-            .lines()
-            .map(|l| inputs::n_positive_numbers::<2>(l))
-            .collect::<Vec<_>>();
-
-        let updates = updates
-            .lines()
-            .map(|l| inputs::positive_numbers(l))
-            .collect::<Vec<_>>();
+        let rules = rules.lines().n_positive_numbers();
+        let updates = updates.lines().positive_numbers();
 
         (rules, updates)
     }

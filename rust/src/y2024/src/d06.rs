@@ -33,8 +33,8 @@ pub enum Cell {
 impl AocSolution for Day06 {
     type Input = (Grid<Cell>, Vec2, CardinalDirection);
 
-    fn process_input(input: &str) -> Self::Input {
-        let parsed_grid = inputs::grid_of::<ParsedCell>(input);
+    fn process_input(input: Input) -> Self::Input {
+        let parsed_grid = input.grid::<ParsedCell>();
 
         let initial_position = parsed_grid
             .iter_cells()

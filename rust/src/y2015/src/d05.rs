@@ -5,8 +5,8 @@ pub struct Day05;
 
 impl AocSolution for Day05 {
     type Input = Vec<String>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::lines(input)
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().raw()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(255);

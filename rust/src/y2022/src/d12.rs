@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use utils::prelude::*;
 use utils::{
     geometry::d2::{grid::Grid, vecs::Vec2},
     search,
@@ -55,8 +54,8 @@ fn is_goal(grid: &Grid<Cell>, pos: Vec2) -> bool {
 
 impl AocSolution for Day12 {
     type Input = (Grid<Cell>, Vec2);
-    fn process_input(input: &str) -> Self::Input {
-        let grid = inputs::grid_of::<Cell>(input);
+    fn process_input(input: Input) -> Self::Input {
+        let grid = input.grid::<Cell>();
         let start = grid
             .iter_cells()
             .find(|(_, cell)| cell.is_start())

@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use utils::prelude::*;
 
 pub struct Day13;
 
@@ -35,21 +34,18 @@ type Equation = (i64, i64, i64);
 
 impl AocSolution for Day13 {
     type Input = Vec<(Equation, Equation)>;
-    fn process_input(input: &str) -> Self::Input {
-        input
-            .split("\n\n")
-            .map(|problem| {
-                let mut lines = problem.lines();
-                let [xa, ya] = inputs::n_numbers(lines.next().unwrap());
-                let [xb, yb] = inputs::n_numbers(lines.next().unwrap());
-                let [xt, yt] = inputs::n_numbers(lines.next().unwrap());
+    fn process_input(input: Input) -> Self::Input {
+        input.split("\n\n").map(|problem| {
+            let [l1, l2, l3] = problem.n_lines();
+            let [xa, ya] = l1.n_numbers();
+            let [xb, yb] = l2.n_numbers();
+            let [xt, yt] = l3.n_numbers();
 
-                (
-                    (i64::from(xa), i64::from(xb), i64::from(xt)),
-                    (i64::from(ya), i64::from(yb), i64::from(yt)),
-                )
-            })
-            .collect()
+            (
+                (i64::from(xa), i64::from(xb), i64::from(xt)),
+                (i64::from(ya), i64::from(yb), i64::from(yt)),
+            )
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(35729);

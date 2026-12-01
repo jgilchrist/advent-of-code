@@ -8,9 +8,8 @@ pub struct Day01;
 
 impl AocSolution for Day01 {
     type Input = (Vec<u32>, Vec<u32>);
-    fn process_input(input: &str) -> Self::Input {
-        let vecs: Vec<Vec<u32>> = input.lines().map(inputs::positive_numbers).collect::<_>();
-
+    fn process_input(input: Input) -> Self::Input {
+        let vecs = input.lines().positive_numbers();
         let vecs = transpose(&vecs);
 
         let vec1 = vecs[0].clone().into_iter().sorted().collect::<Vec<_>>();

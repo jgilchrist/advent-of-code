@@ -88,8 +88,8 @@ fn next_valid_password(password: &str) -> String {
 
 impl AocSolution for Day11 {
     type Input = String;
-    fn process_input(input: &str) -> Self::Input {
-        input.trim().to_owned()
+    fn process_input(input: Input) -> Self::Input {
+        input.raw()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution("cqjxxyzz");

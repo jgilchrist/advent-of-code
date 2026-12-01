@@ -31,8 +31,10 @@ fn all_neighbors(grid: &Grid<u32>, ps: &[Vec2]) -> Vec<Vec2> {
 
 impl AocSolution for Day10 {
     type Input = Grid<u32>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::grid_of::<char>(input).map_cells(|_, c| c.to_digit(10).unwrap())
+    fn process_input(input: Input) -> Self::Input {
+        input
+            .grid::<char>()
+            .map_cells(|_, c| c.to_digit(10).unwrap())
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(624);

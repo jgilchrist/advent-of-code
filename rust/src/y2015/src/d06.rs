@@ -1,6 +1,6 @@
 use aoc::prelude::*;
+use utils::captures::Captures;
 use utils::geometry::d2::shapes::Square;
-use utils::prelude::*;
 
 pub struct Day06;
 
@@ -11,39 +11,24 @@ pub enum Command {
     Toggle,
 }
 
-pub trait CapturesExtensions {
-    fn next_square(&mut self) -> Square;
-}
-
-impl CapturesExtensions for inputs::Captures<'_> {
-    fn next_square(&mut self) -> Square {
-        Square::new(
-            (self.next_i32(), self.next_i32()),
-            (self.next_i32(), self.next_i32()),
-        )
-    }
+fn next_square(c: &mut Captures) -> Square {
+    Square::new((c.next_i32(), c.next_i32()), (c.next_i32(), c.next_i32()))
 }
 
 impl AocSolution for Day06 {
     type Input = Vec<(Square, Command)>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::transform_lines(
-            input,
-            vec![
-                (
-                    r"turn on (\d+),(\d+) through (\d+),(\d+)",
-                    Box::new(move |mut c| (c.next_square(), Command::TurnOn)),
-                ),
-                (
-                    r"turn off (\d+),(\d+) through (\d+),(\d+)",
-                    Box::new(move |mut c| (c.next_square(), Command::TurnOff)),
-                ),
-                (
-                    r"toggle (\d+),(\d+) through (\d+),(\d+)",
-                    Box::new(move |mut c| (c.next_square(), Command::Toggle)),
-                ),
-            ],
-        )
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().with_regexes([
+            (r"turn on (\d+),(\d+) through (\d+),(\d+)", |c| {
+                (next_square(c), Command::TurnOn)
+            }),
+            (r"turn off (\d+),(\d+) through (\d+),(\d+)", |c| {
+                (next_square(c), Command::TurnOff)
+            }),
+            (r"toggle (\d+),(\d+) through (\d+),(\d+)", |c| {
+                (next_square(c), Command::Toggle)
+            }),
+        ])
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(400410);

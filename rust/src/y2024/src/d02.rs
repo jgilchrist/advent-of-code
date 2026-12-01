@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use utils::prelude::*;
 
 pub struct Day02;
 
@@ -12,8 +11,8 @@ fn is_safe(line: &[u32]) -> bool {
 
 impl AocSolution for Day02 {
     type Input = Vec<Vec<u32>>;
-    fn process_input(input: &str) -> Self::Input {
-        input.lines().map(inputs::positive_numbers).collect::<_>()
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().positive_numbers()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(341);

@@ -18,8 +18,8 @@ fn abs_difference(a: u64, b: u64) -> u64 {
 
 impl AocSolution for Day07 {
     type Input = Vec<u64>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::comma_separated::<u64>(input)
+    fn process_input(input: Input) -> Self::Input {
+        input.comma_separated().parse()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(328262);

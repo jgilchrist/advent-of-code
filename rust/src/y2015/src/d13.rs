@@ -33,18 +33,24 @@ fn max_seating_plan_utility(people: &Set<Person>, pairings: &Map<Pairing, i32>) 
 
 impl AocSolution for Day13 {
     type Input = (Set<Person>, Map<Pairing, i32>);
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
+        let lines = input.lines().with_regex(
+            r"(\w+) would (\w+) (\d+) happiness units by sitting next to (\w+).",
+            |c| {
+                let person = Person(c.next_string());
+                let action = c.next_string();
+                let points = c.next_i32();
+                let adjacent_person = Person(c.next_string());
+
+                (person, action, points, adjacent_person)
+            },
+        );
+
         let mut pairings: Map<Pairing, i32> = Map::new();
         let mut people: Set<Person> = Set::new();
 
-        for mut line in inputs::match_per_line(
-            input,
-            r"(\w+) would (\w+) (\d+) happiness units by sitting next to (\w+).",
-        ) {
-            let person = Person(line.next_string());
-            let action = line.next_string();
-            let points = line.next_i32();
-            let adjacent_person = Person(line.next_string());
+        for line in lines {
+            let (person, action, points, adjacent_person) = line;
 
             let points_multiplier: i32 = match action.as_str() {
                 "gain" => 1,

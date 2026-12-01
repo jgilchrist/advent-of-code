@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use utils::prelude::*;
 
 pub struct Day14;
 
@@ -36,27 +35,24 @@ pub struct ReindeerState {
 
 impl AocSolution for Day14 {
     type Input = Vec<(Reindeer, ReindeerState)>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         input
             .lines()
-            .map(inputs::n_positive_numbers)
-            .map(|[fly_speed, fly_period, rest_period]| Reindeer {
-                fly_speed,
-                fly_period,
-                rest_period,
-            })
-            .map(|r| {
+            .with_n_positive_numbers(|[fly_speed, fly_period, rest_period]| {
                 (
-                    r,
+                    Reindeer {
+                        fly_speed,
+                        fly_period,
+                        rest_period,
+                    },
                     ReindeerState {
                         action: ReindeerAction::Flying,
-                        time_until_transition: r.fly_period,
+                        time_until_transition: fly_period,
                         distance: 0,
                         score: 0,
                     },
                 )
             })
-            .collect()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2696);

@@ -62,27 +62,13 @@ impl Board {
 
 impl AocSolution for Day04 {
     type Input = (Vec<u32>, Vec<Board>);
-    fn process_input(input: &str) -> Self::Input {
-        let mut file = input.lines();
+    fn process_input(input: Input) -> Self::Input {
+        let (bingo_numbers, boards) = input.split_once("\n\n");
+        let bingo_numbers = bingo_numbers.comma_separated().parse::<u32>();
 
-        let bingo_numbers = inputs::comma_separated::<u32>(file.next().unwrap());
-
-        let mut boards: Vec<Board> = vec![];
-        let mut board_lines: Vec<Vec<u32>> = vec![];
-
-        for line in file {
-            if line.is_empty() {
-                let board = Board::new(board_lines.clone());
-                boards.push(board);
-                board_lines.clear();
-            } else {
-                let line_numbers = line
-                    .split_whitespace()
-                    .map(|c| c.parse::<u32>().unwrap())
-                    .collect();
-                board_lines.push(line_numbers);
-            }
-        }
+        let boards = boards
+            .split("\n\n")
+            .map(|b| Board::new(b.lines().positive_numbers()));
 
         (bingo_numbers, boards)
     }

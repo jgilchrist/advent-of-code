@@ -30,8 +30,8 @@ fn count_expanded_chars_in_line(line: &str) -> usize {
 
 impl AocSolution for Day08 {
     type Input = Vec<String>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::lines(input)
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().raw()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1342);

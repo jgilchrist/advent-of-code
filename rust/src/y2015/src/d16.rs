@@ -44,38 +44,32 @@ const CRITERIA: Criteria = Criteria {
     perfumes: 1,
 };
 
-fn get_criteria(line: &str, name: &str) -> Option<u32> {
-    Regex::new(&format!(r"{name}: (\d+)"))
-        .unwrap()
-        .captures(line)
-        .map(inputs::Captures::new)
-        .map(|mut c| c.next_u32())
+fn get_criteria(line: &Input, name: &str) -> Option<u32> {
+    let regex = Regex::new(&format!(r"{name}: (\d+)")).unwrap();
+    line.with_possible_match(regex, |c| c.next_u32())
 }
 
 impl AocSolution for Day16 {
     type Input = Vec<Sue>;
-    fn process_input(input: &str) -> Self::Input {
-        input
-            .lines()
-            .map(|l| {
-                let (sue_str, criteria_str) = l.split_once(": ").unwrap();
-                let [number] = inputs::n_positive_numbers::<1>(sue_str);
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().map(|l| {
+            let (sue, criteria) = l.split_once(": ");
+            let [number] = sue.n_positive_numbers();
 
-                Sue {
-                    number,
-                    children: get_criteria(criteria_str, "children"),
-                    cats: get_criteria(criteria_str, "cats"),
-                    samoyeds: get_criteria(criteria_str, "samoyeds"),
-                    pomeranians: get_criteria(criteria_str, "pomeranians"),
-                    akitas: get_criteria(criteria_str, "akitas"),
-                    vizslas: get_criteria(criteria_str, "vizslas"),
-                    goldfish: get_criteria(criteria_str, "goldfish"),
-                    trees: get_criteria(criteria_str, "trees"),
-                    cars: get_criteria(criteria_str, "cars"),
-                    perfumes: get_criteria(criteria_str, "perfumes"),
-                }
-            })
-            .collect()
+            Sue {
+                number,
+                children: get_criteria(&criteria, "children"),
+                cats: get_criteria(&criteria, "cats"),
+                samoyeds: get_criteria(&criteria, "samoyeds"),
+                pomeranians: get_criteria(&criteria, "pomeranians"),
+                akitas: get_criteria(&criteria, "akitas"),
+                vizslas: get_criteria(&criteria, "vizslas"),
+                goldfish: get_criteria(&criteria, "goldfish"),
+                trees: get_criteria(&criteria, "trees"),
+                cars: get_criteria(&criteria, "cars"),
+                perfumes: get_criteria(&criteria, "perfumes"),
+            }
+        })
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(103);

@@ -43,8 +43,8 @@ impl Monkey {
 
 impl AocSolution for Day11 {
     type Input = Map<MonkeyId, (Monkey, Vec<u64>)>;
-    fn process_input(input: &str) -> Self::Input {
-        input.split("\n\n").map(parse_monkey).collect()
+    fn process_input(input: Input) -> Self::Input {
+        input.split("\n\n").map(parse_monkey).into_iter().collect()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(316888);
@@ -119,8 +119,7 @@ fn play_round(
     state
 }
 
-fn parse_monkey(m: &str) -> (MonkeyId, (Monkey, Vec<u64>)) {
-    let lines = m.lines().collect::<Vec<_>>();
+fn parse_monkey(m: &Input) -> (MonkeyId, (Monkey, Vec<u64>)) {
     let [
         monkey_id_line,
         starting_items_line,
@@ -128,39 +127,37 @@ fn parse_monkey(m: &str) -> (MonkeyId, (Monkey, Vec<u64>)) {
         test_line,
         true_line,
         false_line,
-    ] = lines[..]
-    else {
-        unreachable!()
-    };
+    ] = m.n_lines();
 
-    let [id] = inputs::n_positive_numbers(monkey_id_line);
-    let starting_items: Vec<u64> = inputs::positive_numbers(starting_items_line)
+    let [id] = monkey_id_line.n_positive_numbers();
+    let starting_items: Vec<u64> = starting_items_line
+        .positive_numbers()
         .iter()
         .map(|&m| m.into())
         .collect();
-    let operation = parse_operation(operation_line);
-    let [test_divisible_by] = inputs::n_positive_numbers(test_line);
-    let [true_monkey] = inputs::n_positive_numbers(true_line);
-    let [false_monkey] = inputs::n_positive_numbers(false_line);
+    let operation = parse_operation(&operation_line);
+    let [test_divisible_by] = test_line.n_positive_numbers();
+    let [true_monkey] = true_line.n_positive_numbers();
+    let [false_monkey] = false_line.n_positive_numbers();
 
     let monkey = Monkey {
         id: id as MonkeyId,
         operation,
-        test_divisible_by: test_divisible_by.into(),
+        test_divisible_by: test_divisible_by as u64,
         true_monkey: true_monkey as MonkeyId,
         false_monkey: false_monkey as MonkeyId,
     };
     (monkey.id, (monkey, starting_items))
 }
 
-fn parse_operation(operation_line: &str) -> Operation {
-    if operation_line.contains("* old") {
+fn parse_operation(operation_line: &Input) -> Operation {
+    if operation_line.raw().contains("* old") {
         return Operation::Square;
     }
 
-    let [n] = inputs::n_positive_numbers(operation_line);
+    let [n] = operation_line.n_positive_numbers();
 
-    if operation_line.contains('+') {
+    if operation_line.raw().contains('+') {
         Operation::Add(n.into())
     } else {
         Operation::Mul(n.into())

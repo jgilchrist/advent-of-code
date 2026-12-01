@@ -21,15 +21,15 @@ fn apply_rule(s: &str, rule: &Rule) -> Set<String> {
 
 impl AocSolution for Day19 {
     type Input = (Vec<Rule>, String);
-    fn process_input(input: &str) -> Self::Input {
-        let (rules, initial_state) = input.split_once("\n\n").unwrap();
+    fn process_input(input: Input) -> Self::Input {
+        let (rules, initial_state) = input.split_once("\n\n");
 
         let rules = rules.lines().map(|l| {
-            let (before, after) = l.split_once(" => ").unwrap();
-            Rule(before.to_owned(), after.to_owned())
+            let (before, after) = l.split_once(" => ");
+            Rule(before.raw(), after.raw())
         });
 
-        (rules.collect(), initial_state.trim().to_owned())
+        (rules, initial_state.raw())
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(535);

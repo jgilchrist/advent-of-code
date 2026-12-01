@@ -8,8 +8,9 @@ pub struct Day12;
 
 impl AocSolution for Day12 {
     type Input = Grid<Option<char>>;
-    fn process_input(input: &str) -> Self::Input {
-        inputs::grid_of::<char>(input)
+    fn process_input(input: Input) -> Self::Input {
+        input
+            .grid::<char>()
             .map_cells(|_, cell| Some(*cell))
             .with_border(None)
     }

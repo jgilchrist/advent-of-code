@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use utils::iters::transpose;
-use utils::prelude::*;
 
 pub struct Day03;
 
@@ -19,8 +18,8 @@ fn count_valid_triangles(ts: &[Triangle]) -> usize {
 
 impl AocSolution for Day03 {
     type Input = Vec<[u32; 3]>;
-    fn process_input(input: &str) -> Self::Input {
-        input.lines().map(inputs::n_positive_numbers).collect()
+    fn process_input(input: Input) -> Self::Input {
+        input.lines().n_positive_numbers()
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1050);

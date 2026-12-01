@@ -1,16 +1,13 @@
 use aoc::prelude::*;
-use utils::prelude::*;
 
 pub struct Day01;
 
 impl AocSolution for Day01 {
     type Input = Vec<u32>;
-    fn process_input(input: &str) -> Self::Input {
+    fn process_input(input: Input) -> Self::Input {
         let mut calories = input
             .split("\n\n")
-            .map(|group| inputs::separated_by::<u32>(group, "\n"))
-            .map(|group| group.iter().sum())
-            .collect::<Vec<_>>();
+            .map(|group| group.lines().parse::<u32>().iter().sum());
 
         calories.sort_unstable();
         calories.reverse();
