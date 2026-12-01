@@ -16,7 +16,7 @@ impl AocSolution for Day03 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(159892596);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         inputs::matches_in_str(input, r"mul\((\d+),(\d+)\)")
             .map(|mut c| (c.next_u32(), c.next_u32()))
             .map(|(a, b)| a * b)
@@ -24,7 +24,7 @@ impl AocSolution for Day03 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(92626942);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let commands = inputs::matches_in_str(input, r"(do\(\)|don't\(\)|mul\((\d+),(\d+)\))")
             .map(|mut c| match c.full() {
                 "do()" => Command::Do,

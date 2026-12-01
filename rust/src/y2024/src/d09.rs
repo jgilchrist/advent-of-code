@@ -90,7 +90,7 @@ impl AocSolution for Day09 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(6344673854800i64);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let mut drive = input.clone();
 
         let mut next_to_replace = drive.iter().position(|p| p.is_none()).unwrap();
@@ -115,7 +115,7 @@ impl AocSolution for Day09 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(6360363199987i64);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut drive = input.clone();
 
         let mut spaces = get_spaces(&drive);

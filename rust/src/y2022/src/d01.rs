@@ -18,12 +18,12 @@ impl AocSolution for Day01 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(66616);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         *input.first().unwrap()
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(199172);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         input.iter().take(3).sum::<u32>()
     }
 }

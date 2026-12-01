@@ -48,7 +48,7 @@ impl AocSolution for Day03 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2261546);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let cols: Vec<Vec<char>> = transpose(input);
 
         let gamma_rate_chars: Vec<char> = cols.iter().map(|c| most_common_in(c)).collect();
@@ -61,7 +61,7 @@ impl AocSolution for Day03 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(6775520);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut oxygen_candidates = input.clone();
 
         let mut current_oxygen_bit_idx = 0;

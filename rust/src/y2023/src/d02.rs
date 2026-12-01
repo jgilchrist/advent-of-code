@@ -53,7 +53,7 @@ impl AocSolution for Day02 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2776);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let cubes = Cubes {
             red: 12,
             green: 13,
@@ -72,7 +72,7 @@ impl AocSolution for Day02 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(68638);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .map(|g| Cubes {

@@ -9,12 +9,12 @@ impl AocSolution for Day08 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution_from_python(49602);
-    fn part1(_input: &Self::Input) -> impl ToSolution {
+    fn part1(_input: &Self::Input) -> impl Into<Solution> {
         Solution::Unsolved
     }
 
     const PART2_SOLUTION: SolutionStatus = SolutionStatus::Unsolved;
-    fn part2(_input: &Self::Input) -> impl ToSolution {
+    fn part2(_input: &Self::Input) -> impl Into<Solution> {
         Solution::Unsolved
     }
 }

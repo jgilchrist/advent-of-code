@@ -22,7 +22,7 @@ impl AocSolution for Day04 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(346386);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         for (i, hash) in all_hashes(input).enumerate() {
             if hash.starts_with("00000") {
                 return i;
@@ -33,7 +33,7 @@ impl AocSolution for Day04 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(9958218);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         for (i, hash) in all_hashes(input).enumerate() {
             if hash.starts_with("000000") {
                 return i;

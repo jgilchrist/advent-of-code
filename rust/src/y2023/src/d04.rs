@@ -37,7 +37,7 @@ impl AocSolution for Day04 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(24175);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .map(|game| match game.count_winning_cards() {
@@ -48,7 +48,7 @@ impl AocSolution for Day04 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(18846301);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let winning_cards = input
             .iter()
             .map(|game| game.count_winning_cards())

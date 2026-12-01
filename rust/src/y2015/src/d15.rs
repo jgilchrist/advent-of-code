@@ -73,7 +73,7 @@ impl AocSolution for Day15 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(13882464);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         all_cookies(input)
             .max_by_key(|c| c.score())
             .unwrap()
@@ -81,7 +81,7 @@ impl AocSolution for Day15 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(11171160);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         all_cookies(input)
             .max_by_key(|c| if c.calories() == 500 { c.score() } else { 0 })
             .unwrap()

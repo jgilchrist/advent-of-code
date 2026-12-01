@@ -20,7 +20,7 @@ impl AocSolution for Day01 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2430334);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let (vec1, vec2) = input;
 
         vec1.iter()
@@ -30,7 +30,7 @@ impl AocSolution for Day01 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(28786472);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let (vec1, vec2) = input;
 
         let counts = vec2.iter().counts();

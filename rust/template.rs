@@ -10,12 +10,12 @@ impl AocSolution for DayDAY {
     }
 
     const PART1_SOLUTION: SolutionStatus = SolutionStatus::Wip;
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         Solution::Unsolved
     }
 
     const PART2_SOLUTION: SolutionStatus = SolutionStatus::Wip;
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         Solution::Unsolved
     }
 }

@@ -48,12 +48,12 @@ impl AocSolution for Day09 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(207);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         *calculate_all_journey_distances(input).iter().min().unwrap()
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(804);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         *calculate_all_journey_distances(input).iter().max().unwrap()
     }
 }

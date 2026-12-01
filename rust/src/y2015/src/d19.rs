@@ -33,7 +33,7 @@ impl AocSolution for Day19 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(535);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let (rules, initial_state) = input;
         let unique_states: Set<String> = rules
             .iter()
@@ -43,7 +43,7 @@ impl AocSolution for Day19 {
     }
 
     const PART2_SOLUTION: SolutionStatus = SolutionStatus::Wip;
-    fn part2(_input: &Self::Input) -> impl ToSolution {
+    fn part2(_input: &Self::Input) -> impl Into<Solution> {
         Solution::Unsolved
         // let (rules, goal_state) = input;
         //

@@ -68,7 +68,7 @@ impl AocSolution for Day07 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1430271835320i64);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .filter(|i| can_be_true(i, &[Operator::Plus, Operator::Multiply]))
@@ -77,7 +77,7 @@ impl AocSolution for Day07 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(456565678667482i64);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .filter(|i| {

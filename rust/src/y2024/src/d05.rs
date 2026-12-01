@@ -24,7 +24,7 @@ impl AocSolution for Day05 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(5108);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let (rules, updates) = input;
 
         updates
@@ -56,7 +56,7 @@ impl AocSolution for Day05 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(7380);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let (rules, updates) = input;
 
         updates

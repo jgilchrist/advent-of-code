@@ -1,12 +1,10 @@
-#![feature(const_trait_impl)]
+#![feature(const_trait_impl, const_convert)]
 
 mod progress;
 mod runner;
 
 pub mod prelude {
-    pub use crate::{
-        AocSolution, Solution, SolutionStatus, ToSolution, solution, solution_from_python,
-    };
+    pub use crate::{AocSolution, Solution, SolutionStatus, solution, solution_from_python};
 }
 
 pub use self::progress::print_year_progress;
@@ -26,24 +24,14 @@ pub enum Solution {
     Unsolved,
 }
 
-pub const trait ToSolution {
-    fn to_solution(self) -> Solution;
-}
-
-const impl ToSolution for Solution {
-    fn to_solution(self) -> Solution {
-        self
-    }
-}
-
-const impl ToSolution for &'static str {
-    fn to_solution(self) -> Solution {
+const impl Into<Solution> for &'static str {
+    fn into(self) -> Solution {
         Solution::String(self)
     }
 }
 
-impl ToSolution for String {
-    fn to_solution(self) -> Solution {
+impl Into<Solution> for String {
+    fn into(self) -> Solution {
         // Used to be able to compare runtime-generated String results with
         // static strings embedded in the binary. There's likely a better
         // way to do this, but I haven't found it.
@@ -53,38 +41,38 @@ impl ToSolution for String {
     }
 }
 
-const impl ToSolution for u16 {
-    fn to_solution(self) -> Solution {
+const impl Into<Solution> for u16 {
+    fn into(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-const impl ToSolution for u32 {
-    fn to_solution(self) -> Solution {
+const impl Into<Solution> for u32 {
+    fn into(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-const impl ToSolution for u64 {
-    fn to_solution(self) -> Solution {
+const impl Into<Solution> for u64 {
+    fn into(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-const impl ToSolution for usize {
-    fn to_solution(self) -> Solution {
+const impl Into<Solution> for usize {
+    fn into(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-const impl ToSolution for i32 {
-    fn to_solution(self) -> Solution {
+const impl Into<Solution> for i32 {
+    fn into(self) -> Solution {
         Solution::Number(self as i64)
     }
 }
 
-const impl ToSolution for i64 {
-    fn to_solution(self) -> Solution {
+const impl Into<Solution> for i64 {
+    fn into(self) -> Solution {
         Solution::Number(self)
     }
 }
@@ -111,12 +99,12 @@ impl PartialEq for Solution {
     }
 }
 
-pub const fn solution(sln: impl [const] ToSolution) -> SolutionStatus {
-    SolutionStatus::Solved(sln.to_solution())
+pub const fn solution(sln: impl [const] Into<Solution>) -> SolutionStatus {
+    SolutionStatus::Solved(sln.into())
 }
 
-pub const fn solution_from_python(sln: impl [const] ToSolution) -> SolutionStatus {
-    SolutionStatus::SolvedInPython(sln.to_solution())
+pub const fn solution_from_python(sln: impl [const] Into<Solution>) -> SolutionStatus {
+    SolutionStatus::SolvedInPython(sln.into())
 }
 
 pub trait AocSolution {
@@ -127,10 +115,10 @@ pub trait AocSolution {
     fn process_input(input: &str) -> Self::Input;
 
     const PART1_SOLUTION: SolutionStatus;
-    fn part1(i: &Self::Input) -> impl ToSolution;
+    fn part1(i: &Self::Input) -> impl Into<Solution>;
 
     const PART2_SOLUTION: SolutionStatus;
-    fn part2(i: &Self::Input) -> impl ToSolution;
+    fn part2(i: &Self::Input) -> impl Into<Solution>;
 }
 
 pub struct Unsolved;
@@ -141,12 +129,12 @@ impl AocSolution for Unsolved {
     fn process_input(_: &str) -> Self::Input {}
 
     const PART1_SOLUTION: SolutionStatus = SolutionStatus::Unsolved;
-    fn part1((): &Self::Input) -> impl ToSolution {
+    fn part1((): &Self::Input) -> impl Into<Solution> {
         Solution::Unsolved
     }
 
     const PART2_SOLUTION: SolutionStatus = SolutionStatus::Unsolved;
-    fn part2((): &Self::Input) -> impl ToSolution {
+    fn part2((): &Self::Input) -> impl Into<Solution> {
         Solution::Unsolved
     }
 }

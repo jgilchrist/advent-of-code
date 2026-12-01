@@ -45,7 +45,7 @@ impl AocSolution for Day10 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(14320);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let xs = get_all_xs(input);
 
         [20usize, 60, 100, 140, 180, 220]
@@ -56,7 +56,7 @@ impl AocSolution for Day10 {
 
     const PART2_SOLUTION: SolutionStatus = solution("PCPBKAPJ");
     #[expect(clippy::cast_sign_loss)]
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let xs = get_all_xs(input);
 
         let line_width = 40;

@@ -33,7 +33,7 @@ impl AocSolution for Day01 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(55208);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let lines = inputs::lines(input)
             .iter()
             .map(|l| l.chars().filter_map(|c| c.to_digit(10)).collect::<Vec<_>>())
@@ -50,7 +50,7 @@ impl AocSolution for Day01 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(54578);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let forward_captures = inputs::match_per_line(input, DIGITS_REGEX)
             .map(|mut l| l.next_string())
             .map(|s| to_digit(&s))

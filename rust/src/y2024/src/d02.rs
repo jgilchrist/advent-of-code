@@ -17,12 +17,12 @@ impl AocSolution for Day02 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(341);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         input.iter().filter(|v| is_safe(v)).count()
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(404);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .filter(|&v| {

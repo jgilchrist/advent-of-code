@@ -27,7 +27,7 @@ impl AocSolution for Day03 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(8252);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .map(|(left, right)| left & right)
@@ -37,7 +37,7 @@ impl AocSolution for Day03 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(2828);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .map(|(left, right)| left | right)

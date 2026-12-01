@@ -24,12 +24,12 @@ impl AocSolution for Day03 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1050);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         count_valid_triangles(input)
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(1921);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let slices = input
             .iter()
             .map(|&l| l.into_iter().collect())

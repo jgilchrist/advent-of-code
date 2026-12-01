@@ -46,7 +46,7 @@ impl AocSolution for Day01 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(252);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let start = (0, 0);
         let mut state: State = (start.into(), CardinalDirection::North);
 
@@ -59,7 +59,7 @@ impl AocSolution for Day01 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(143);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut visited_locations: Set<Vec2> = Set::new();
 
         let start: Vec2 = (0, 0).into();

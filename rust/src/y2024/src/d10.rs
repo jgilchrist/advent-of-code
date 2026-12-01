@@ -36,7 +36,7 @@ impl AocSolution for Day10 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(624);
-    fn part1(grid: &Self::Input) -> impl ToSolution {
+    fn part1(grid: &Self::Input) -> impl Into<Solution> {
         grid.cells_matching(|c| *c == 0)
             .iter()
             .map(|start| {
@@ -57,7 +57,7 @@ impl AocSolution for Day10 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(1483);
-    fn part2(grid: &Self::Input) -> impl ToSolution {
+    fn part2(grid: &Self::Input) -> impl Into<Solution> {
         grid.cells_matching(|c| *c == 0)
             .iter()
             .map(|s| number_of_trails_from_s(grid, *s))

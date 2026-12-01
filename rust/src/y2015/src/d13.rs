@@ -61,14 +61,14 @@ impl AocSolution for Day13 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(733);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let (people, pairings) = input;
 
         max_seating_plan_utility(people, pairings)
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(725);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let input = input.clone();
         let (mut people, mut pairings) = input;
 

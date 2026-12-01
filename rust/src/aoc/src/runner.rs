@@ -1,6 +1,6 @@
 #![expect(clippy::print_stdout)]
 
-use crate::{AocSolution, AocYear, SolutionStatus, ToSolution};
+use crate::{AocSolution, AocYear, SolutionStatus};
 use std::env;
 use std::error::Error;
 use std::time::{Duration, Instant};
@@ -74,14 +74,14 @@ fn run_solution<TYear: AocYear, TSln: AocSolution, const NDAY: u32>() {
         SolutionStatus::Solved(_) | SolutionStatus::Wip => {
             if has_test_input {
                 let part1_solution_on_test_input =
-                    TSln::part1(&TSln::process_input(TSln::TEST_INPUT)).to_solution();
+                    TSln::part1(&TSln::process_input(TSln::TEST_INPUT)).into();
                 println!("Test input: {part1_solution_on_test_input}");
             }
 
             print!("{}: ", style("1").red().bold());
 
             let p1_started_timestamp = Instant::now();
-            let part1_solution = TSln::part1(&processed_input).to_solution();
+            let part1_solution = TSln::part1(&processed_input).into();
             print!("{part1_solution}");
 
             let p1_checked = match TSln::PART1_SOLUTION {
@@ -119,14 +119,14 @@ fn run_solution<TYear: AocYear, TSln: AocSolution, const NDAY: u32>() {
         SolutionStatus::Solved(_) | SolutionStatus::Wip => {
             if has_test_input {
                 let part2_solution_on_test_input =
-                    TSln::part2(&TSln::process_input(TSln::TEST_INPUT)).to_solution();
+                    TSln::part2(&TSln::process_input(TSln::TEST_INPUT)).into();
                 println!("Test input: {part2_solution_on_test_input}");
             }
 
             print!("{}: ", style("2").red().bold());
 
             let p2_started_timestamp = Instant::now();
-            let part2_solution = TSln::part2(&processed_input).to_solution();
+            let part2_solution = TSln::part2(&processed_input).into();
             print!("{part2_solution}");
 
             let p2_checked = match TSln::PART2_SOLUTION {

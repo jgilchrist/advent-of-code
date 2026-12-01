@@ -58,7 +58,7 @@ impl AocSolution for Day14 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(225521010);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let mut robots = input.clone();
         let grid_size = Vec2::new(101, 103);
 
@@ -95,7 +95,7 @@ impl AocSolution for Day14 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(7774);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut robots = input.clone();
         let grid_size = Vec2::new(101, 103);
 

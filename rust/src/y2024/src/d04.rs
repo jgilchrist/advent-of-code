@@ -12,7 +12,7 @@ impl AocSolution for Day04 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2569);
-    fn part1(grid: &Self::Input) -> impl ToSolution {
+    fn part1(grid: &Self::Input) -> impl Into<Solution> {
         grid.iter_coords()
             .map(|c| {
                 PrincipalWinds::ALL
@@ -29,7 +29,7 @@ impl AocSolution for Day04 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(1998);
-    fn part2(grid: &Self::Input) -> impl ToSolution {
+    fn part2(grid: &Self::Input) -> impl Into<Solution> {
         grid.iter_coords()
             .filter(|c| {
                 let diagonal1 = grid

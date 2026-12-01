@@ -66,7 +66,7 @@ impl AocSolution for Day05 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution("TWSGQHNHL");
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let (mut crates, moves) = input.clone();
 
         for mv in moves {
@@ -80,7 +80,7 @@ impl AocSolution for Day05 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution("JNRSCDWPP");
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let (mut crates, moves) = input.clone();
 
         for mv in moves {

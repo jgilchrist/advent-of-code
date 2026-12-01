@@ -53,7 +53,7 @@ impl AocSolution for Day06 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(5242);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let (grid, mut position, mut direction) = input.clone();
 
         let mut seen_cells = Set::<Vec2>::new();
@@ -78,7 +78,7 @@ impl AocSolution for Day06 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(1424);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let (grid, start_position, _) = input.clone();
 
         let mut position = start_position;

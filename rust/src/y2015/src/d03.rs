@@ -22,7 +22,7 @@ impl AocSolution for Day03 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(2565);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let mut pos = Vec2 { x: 0, y: 0 };
         let mut visited: Set<Vec2> = Set::from_array([pos]);
 
@@ -35,7 +35,7 @@ impl AocSolution for Day03 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(2639);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut santa = Vec2 { x: 0, y: 0 };
         let mut robo_santa = Vec2 { x: 0, y: 0 };
 

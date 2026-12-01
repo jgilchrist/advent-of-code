@@ -12,7 +12,7 @@ impl AocSolution for Day20 {
     // allocating a huge array.
     const PART1_SOLUTION: SolutionStatus = solution(665280);
     #[expect(clippy::large_stack_arrays, clippy::large_stack_frames)]
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let mut ns = [0; 1_000_000];
 
         for i in 1..ns.len() {
@@ -33,7 +33,7 @@ impl AocSolution for Day20 {
 
     const PART2_SOLUTION: SolutionStatus = solution(705600);
     #[expect(clippy::large_stack_arrays, clippy::large_stack_frames)]
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut ns = [0; 1_000_000];
 
         for i in 1..ns.len() {

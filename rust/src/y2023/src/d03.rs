@@ -119,7 +119,7 @@ impl AocSolution for Day03 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(535235);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         get_numbers_next_to_symbols(input)
             .iter()
             .flatten()
@@ -127,7 +127,7 @@ impl AocSolution for Day03 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(79844424);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         get_numbers_next_to_symbols(input)
             .iter()
             .filter(|ns| ns.len() == 2)

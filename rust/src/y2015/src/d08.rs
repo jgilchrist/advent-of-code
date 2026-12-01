@@ -35,7 +35,7 @@ impl AocSolution for Day08 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1342);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let total_len: usize = input.iter().map(|l| l.len()).sum();
         let string_len: usize = input.iter().map(|l| count_chars_in_line(l)).sum();
 
@@ -43,7 +43,7 @@ impl AocSolution for Day08 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(2074);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let total_len: usize = input.iter().map(|l| l.len()).sum();
         let expanded_len: usize = input.iter().map(|l| count_expanded_chars_in_line(l)).sum();
 

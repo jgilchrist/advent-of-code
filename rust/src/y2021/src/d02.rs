@@ -29,7 +29,7 @@ impl AocSolution for Day02 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1924923);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let mut depth = 0;
         let mut position = 0;
 
@@ -46,7 +46,7 @@ impl AocSolution for Day02 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(1982495697);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut aim = 0;
         let mut depth = 0;
         let mut position = 0;

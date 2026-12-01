@@ -28,12 +28,12 @@ impl AocSolution for Day09 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(6057);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         simulate_chain(input, 2)
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(2514);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         simulate_chain(input, 10)
     }
 }

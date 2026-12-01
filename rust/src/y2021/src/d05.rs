@@ -78,7 +78,7 @@ impl AocSolution for Day05 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(6267);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let relevant_lines = input
             .iter()
             .filter(|line| line.is_horizontal() || line.is_vertical());
@@ -96,7 +96,7 @@ impl AocSolution for Day05 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(20196);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let points = input
             .iter()
             .flat_map(|line| line.points())

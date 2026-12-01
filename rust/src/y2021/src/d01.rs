@@ -16,12 +16,12 @@ impl AocSolution for Day01 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1184);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         number_of_positive_diffs(input)
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(1158);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         number_of_positive_diffs(
             &input
                 .windows(3)

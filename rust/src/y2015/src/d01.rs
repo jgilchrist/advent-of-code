@@ -9,12 +9,12 @@ impl AocSolution for Day01 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(74);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         input.matches('(').count() - input.matches(')').count()
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(1795);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut floor = 0;
 
         for (i, c) in input.chars().enumerate() {

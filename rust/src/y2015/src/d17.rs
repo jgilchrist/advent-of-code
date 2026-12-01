@@ -19,12 +19,12 @@ impl AocSolution for Day17 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1638);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         matching_combinations(input).count()
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(17);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let (_, &number_of_combinations) = matching_combinations(input)
             .counts_by(|c| c.len())
             .iter()

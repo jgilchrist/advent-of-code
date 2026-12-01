@@ -106,7 +106,7 @@ impl AocSolution for Day13 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(5529);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .enumerate()
@@ -116,7 +116,7 @@ impl AocSolution for Day13 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(27690);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let divider_packets = [
             Value::List(vec![Value::list_of(2)]),
             Value::List(vec![Value::list_of(6)]),

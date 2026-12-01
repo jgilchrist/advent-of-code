@@ -10,7 +10,7 @@ impl AocSolution for Day05 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(255);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         fn is_nice(line: &str) -> bool {
             let number_of_vowels = line.matches('a').count()
                 + line.matches('e').count()
@@ -32,7 +32,7 @@ impl AocSolution for Day05 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(55);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         fn has_matching_pair(line: &str) -> bool {
             // Iterate over all possible pairs, and search for that pair in the remaining string
             for i in 0..line.len() - 2 {

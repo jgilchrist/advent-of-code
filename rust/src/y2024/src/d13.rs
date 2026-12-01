@@ -53,7 +53,7 @@ impl AocSolution for Day13 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(35729);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .filter_map(|(eq1, eq2)| solve(*eq1, *eq2))
@@ -62,7 +62,7 @@ impl AocSolution for Day13 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(88584689879723i64);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         input
             .iter()
             .map(|(eq1, eq2)| {

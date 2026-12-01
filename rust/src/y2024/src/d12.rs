@@ -15,7 +15,7 @@ impl AocSolution for Day12 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(1465112);
-    fn part1(grid: &Self::Input) -> impl ToSolution {
+    fn part1(grid: &Self::Input) -> impl Into<Solution> {
         let regions = calculate_regions(grid);
 
         regions
@@ -25,7 +25,7 @@ impl AocSolution for Day12 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(893790);
-    fn part2(grid: &Self::Input) -> impl ToSolution {
+    fn part2(grid: &Self::Input) -> impl Into<Solution> {
         let regions = calculate_regions(grid);
 
         regions

@@ -93,12 +93,12 @@ impl AocSolution for Day11 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution("cqjxxyzz");
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         next_valid_password(input)
     }
 
     const PART2_SOLUTION: SolutionStatus = solution("cqkaabcc");
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let new_password = next_valid_password(input);
         next_valid_password(&increment_password(&new_password))
     }

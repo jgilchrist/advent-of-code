@@ -43,7 +43,7 @@ impl AocSolution for Day11 {
     }
 
     const PART1_SOLUTION: SolutionStatus = solution(199753);
-    fn part1(input: &Self::Input) -> impl ToSolution {
+    fn part1(input: &Self::Input) -> impl Into<Solution> {
         let mut state = input.clone();
 
         for _ in 0..25 {
@@ -54,7 +54,7 @@ impl AocSolution for Day11 {
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(239413123020116i64);
-    fn part2(input: &Self::Input) -> impl ToSolution {
+    fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut state = input.clone();
 
         for _ in 0..75 {
