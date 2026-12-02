@@ -6,13 +6,14 @@ use utils::Result;
 pub struct Y2026;
 
 mod d01;
+mod d02;
 // @mod@
 
 impl AocYear for Y2026 {
     const YEAR: u32 = 2026;
 
     type D01 = d01::Day01;
-    type D02 = Unsolved;
+    type D02 = d02::Day02;
     type D03 = Unsolved;
     type D04 = Unsolved;
     type D05 = Unsolved;

@@ -78,33 +78,33 @@ fn run_solution<TYear: AocYear, TSln: AocSolution, const NDAY: u32>() {
                 let part1_solution_on_test_input =
                     TSln::part1(&TSln::process_input(Input::new(TSln::TEST_INPUT))).into();
                 println!("Test input: {part1_solution_on_test_input}");
-            }
+            } else {
+                print!("{}: ", style("1").red().bold());
 
-            print!("{}: ", style("1").red().bold());
+                let p1_started_timestamp = Instant::now();
+                let part1_solution = TSln::part1(&processed_input).into();
+                print!("{part1_solution}");
 
-            let p1_started_timestamp = Instant::now();
-            let part1_solution = TSln::part1(&processed_input).into();
-            print!("{part1_solution}");
-
-            let p1_checked = match TSln::PART1_SOLUTION {
-                SolutionStatus::Solved(sln) => {
-                    if sln == part1_solution {
-                        SolutionCheckStatus::Correct
-                    } else {
-                        SolutionCheckStatus::Incorrect
+                let p1_checked = match TSln::PART1_SOLUTION {
+                    SolutionStatus::Solved(sln) => {
+                        if sln == part1_solution {
+                            SolutionCheckStatus::Correct
+                        } else {
+                            SolutionCheckStatus::Incorrect
+                        }
                     }
-                }
-                SolutionStatus::Wip => SolutionCheckStatus::Unknown,
-                SolutionStatus::SolvedInPython(_) | SolutionStatus::Unsolved => unreachable!(),
-            };
+                    SolutionStatus::Wip => SolutionCheckStatus::Unknown,
+                    SolutionStatus::SolvedInPython(_) | SolutionStatus::Unsolved => unreachable!(),
+                };
 
-            print!(
-                " {}{}, {}{}",
-                style("(").black().bold(),
-                p1_checked,
-                format_duration(p1_started_timestamp.elapsed()),
-                style(")").black().bold(),
-            );
+                print!(
+                    " {}{}, {}{}",
+                    style("(").black().bold(),
+                    p1_checked,
+                    format_duration(p1_started_timestamp.elapsed()),
+                    style(")").black().bold(),
+                );
+            }
         }
         SolutionStatus::SolvedInPython(_) | SolutionStatus::Unsolved => {
             print!(
