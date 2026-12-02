@@ -1,7 +1,32 @@
 use regex::Regex;
+use std::collections::HashMap;
 use std::str::FromStr;
+use std::sync::{LazyLock, RwLock};
 use utils::captures::Captures;
 use utils::geometry::d2::grid::Grid;
+
+static COMPILED_REGEXES: LazyLock<RwLock<HashMap<String, Regex>>> =
+    LazyLock::new(|| RwLock::new(HashMap::new()));
+
+pub fn compiled_regex(pattern: &str) -> Regex {
+    if let Some(regex) = COMPILED_REGEXES
+        .read()
+        .unwrap_or_else(|e| e.into_inner())
+        .get(pattern)
+    {
+        return regex.clone();
+    }
+
+    let compiled =
+        Regex::new(pattern).unwrap_or_else(|e| panic!("Invalid regex \"{pattern}\": {e}"));
+
+    COMPILED_REGEXES
+        .write()
+        .unwrap_or_else(|e| e.into_inner())
+        .entry(pattern.to_owned())
+        .or_insert(compiled)
+        .clone()
+}
 
 pub trait Regexlike {
     fn to_regex(self) -> Regex;
@@ -15,13 +40,13 @@ impl Regexlike for Regex {
 
 impl Regexlike for &'static str {
     fn to_regex(self) -> Regex {
-        Regex::new(self).unwrap()
+        compiled_regex(self)
     }
 }
 
 impl Regexlike for String {
     fn to_regex(self) -> Regex {
-        Regex::new(&self).unwrap()
+        compiled_regex(&self)
     }
 }
 
@@ -110,7 +135,7 @@ impl Input {
     }
 
     pub fn numbers(&self) -> Vec<i32> {
-        let numbers_regex = Regex::new(r"-?\d+").unwrap();
+        let numbers_regex = compiled_regex(r"-?\d+");
 
         numbers_regex
             .find_iter(&self.raw)
@@ -129,7 +154,7 @@ impl Input {
     }
 
     pub fn positive_numbers(&self) -> Vec<u32> {
-        let positive_numbers_regex = Regex::new(r"\d+").unwrap();
+        let positive_numbers_regex = compiled_regex(r"\d+");
 
         positive_numbers_regex
             .find_iter(&self.raw)
@@ -193,12 +218,10 @@ impl Input {
     ) -> T {
         let compiled_regexes = regexes
             .into_iter()
-            .map(|(re, x)| ("^".to_owned() + re + "$", x))
-            .map(|(re, x)| (Regex::new(&re).unwrap(), x))
+            .map(|(re, x)| (compiled_regex(&format!("^{re}$")), x))
             .collect::<Vec<_>>();
 
-        let regexes: &[(Regex, fn(&mut Captures) -> T)] = &compiled_regexes;
-        for (regex, transform_fn) in regexes {
+        for (regex, transform_fn) in &compiled_regexes {
             if let Some(captures) = regex.captures(&self.raw) {
                 return transform_fn(&mut Captures::new(captures));
             }
