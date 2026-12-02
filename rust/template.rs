@@ -4,9 +4,9 @@ use utils::prelude::*;
 pub struct DayDAY;
 
 impl AocSolution for DayDAY {
-    type Input = String;
+    type Input = Input;
     fn process_input(input: Input) -> Self::Input {
-        input.to_owned()
+        input
     }
 
     const PART1_SOLUTION: SolutionStatus = SolutionStatus::Wip;
