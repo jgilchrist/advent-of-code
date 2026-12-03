@@ -50,10 +50,12 @@ impl Vec2 {
     }
 }
 
-impl Add for Vec2 {
+impl<T: Into<Self>> Add<T> for Vec2 {
     type Output = Self;
 
-    fn add(self, rhs: Self) -> Self::Output {
+    fn add(self, rhs: T) -> Self::Output {
+        let rhs = rhs.into();
+
         Self {
             x: self.x + rhs.x,
             y: self.y + rhs.y,
@@ -61,17 +63,19 @@ impl Add for Vec2 {
     }
 }
 
-impl AddAssign for Vec2 {
-    fn add_assign(&mut self, rhs: Self) {
+impl<T: Into<Self>> AddAssign<T> for Vec2 {
+    fn add_assign(&mut self, rhs: T) {
+        let rhs = rhs.into();
         self.x = self.x + rhs.x;
         self.y = self.y + rhs.y;
     }
 }
 
-impl Sub for Vec2 {
+impl<T: Into<Self>> Sub<T> for Vec2 {
     type Output = Self;
 
-    fn sub(self, rhs: Self) -> Self::Output {
+    fn sub(self, rhs: T) -> Self::Output {
+        let rhs = rhs.into();
         Self {
             x: self.x - rhs.x,
             y: self.y - rhs.y,
@@ -79,8 +83,9 @@ impl Sub for Vec2 {
     }
 }
 
-impl SubAssign for Vec2 {
-    fn sub_assign(&mut self, rhs: Self) {
+impl<T: Into<Self>> SubAssign<T> for Vec2 {
+    fn sub_assign(&mut self, rhs: T) {
+        let rhs = rhs.into();
         self.x = self.x - rhs.x;
         self.y = self.y - rhs.y;
     }
