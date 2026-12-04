@@ -61,7 +61,7 @@ impl AocSolution for Day03 {
             .map(|&top_left| {
                 let mut squares = 0;
 
-                for side in 1..*size as i32 {
+                for side in 1..*size as i32 - 15 {
                     for i in 0..side {
                         let top_right = top_left + (side - i, i);
                         if !trees.contains(&top_right) {
