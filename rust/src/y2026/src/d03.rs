@@ -54,30 +54,31 @@ impl AocSolution for Day03 {
 
     const PART2_SOLUTION: SolutionStatus = solution(2529);
     fn part2(input: &Self::Input) -> impl Into<Solution> {
-        fn is_tree_quad(ts: &Set<Vec2>, quad: Quadrilateral) -> bool {
-            quad.corners().all(|corner| ts.contains(&corner))
-        }
-
         let (trees, size) = input;
 
         trees
             .iter()
-            .map(|&c| {
+            .map(|&top_left| {
                 let mut squares = 0;
 
                 for side in 1..*size as i32 {
                     for i in 0..side {
-                        let top_left = c;
                         let top_right = top_left + (side - i, i);
-                        let bottom_right = top_right + (-i, side - i);
-                        let bottom_left = bottom_right + (i - side, -i);
-
-                        let quad =
-                            Quadrilateral::new(top_left, top_right, bottom_left, bottom_right);
-
-                        if is_tree_quad(trees, quad) {
-                            squares += 1;
+                        if !trees.contains(&top_right) {
+                            continue;
                         }
+
+                        let bottom_right = top_right + (-i, side - i);
+                        if !trees.contains(&bottom_right) {
+                            continue;
+                        }
+
+                        let bottom_left = bottom_right + (i - side, -i);
+                        if !trees.contains(&bottom_left) {
+                            continue;
+                        }
+
+                        squares += 1;
                     }
                 }
                 squares
