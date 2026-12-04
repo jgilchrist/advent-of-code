@@ -42,7 +42,7 @@ impl AocSolution for Day19 {
         unique_states.len()
     }
 
-    const PART2_SOLUTION: SolutionStatus = SolutionStatus::Wip;
+    const PART2_SOLUTION: SolutionStatus = SolutionStatus::Unsolved;
     fn part2(_input: &Self::Input) -> impl Into<Solution> {
         Solution::Unsolved
         // let (rules, goal_state) = input;
