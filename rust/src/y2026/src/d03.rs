@@ -1,5 +1,5 @@
 use aoc::prelude::*;
-use utils::geometry::d2::shapes::{Quadrilateral, Square};
+use utils::geometry::d2::shapes::Square;
 use utils::geometry::d2::vecs::Vec2;
 use utils::prelude::Set;
 
