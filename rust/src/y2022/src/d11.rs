@@ -143,7 +143,7 @@ fn parse_monkey(m: &Input) -> (MonkeyId, (Monkey, Vec<u64>)) {
     let monkey = Monkey {
         id: id as MonkeyId,
         operation,
-        test_divisible_by: test_divisible_by as u64,
+        test_divisible_by: u64::from(test_divisible_by),
         true_monkey: true_monkey as MonkeyId,
         false_monkey: false_monkey as MonkeyId,
     };
