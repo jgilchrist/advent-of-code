@@ -59,15 +59,11 @@ impl AocSolution for Day02 {
 
         input
             .array_windows()
-            .map(|[from, to]| {
-                let dist = from.distance_to(*to);
-                println!("{from:?} to {to:?} = {dist}");
-                dist
-            })
+            .map(|[from, to]| from.distance_to(*to))
             .sum::<usize>()
     }
 
-    const PART2_SOLUTION: SolutionStatus = SolutionStatus::Wip;
+    const PART2_SOLUTION: SolutionStatus = solution(5539);
     fn part2(input: &Self::Input) -> impl Into<Solution> {
         let mut counts = input.iter().copied().counts();
         let mut curr = Color::Red;
