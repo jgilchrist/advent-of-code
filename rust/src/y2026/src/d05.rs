@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::fmt::Formatter;
 use utils::prelude::*;
 
 pub struct Day05;
