@@ -1,9 +1,6 @@
 #![expect(clippy::cast_sign_loss)]
 
-use super::{
-    coordinates::{CardinalDirection, PrincipalWinds},
-    vecs::Vec2,
-};
+use super::{coordinates::PrincipalWinds, vecs::Vec2};
 
 #[derive(Clone)]
 pub struct Grid<T> {
@@ -89,26 +86,20 @@ impl<T> Grid<T> {
         Some(new_pos)
     }
 
-    pub fn neighbors4(&self, v: Vec2) -> impl Iterator<Item = Vec2> + '_ {
-        CardinalDirection::ALL
-            .map(move |dir| v.move_in_direction(dir))
-            .into_iter()
-            .filter(|coord| self.is_valid_coord(coord))
+    pub fn neighbors4(&self, v: Vec2) -> impl Iterator<Item = Vec2> {
+        v.neighbours4().filter(|coord| self.is_valid_coord(coord))
     }
 
-    pub fn neighbors8(&self, v: Vec2) -> impl Iterator<Item = Vec2> + '_ {
-        PrincipalWinds::ALL
-            .map(move |dir| v.move_in_direction(dir))
-            .into_iter()
-            .filter(|coord| self.is_valid_coord(coord))
+    pub fn neighbors8(&self, v: Vec2) -> impl Iterator<Item = Vec2> {
+        v.neighbours8().filter(|coord| self.is_valid_coord(coord))
     }
 
-    pub fn neighbor_cells4(&self, v: Vec2) -> impl Iterator<Item = (Vec2, &T)> + '_ {
+    pub fn neighbor_cells4(&self, v: Vec2) -> impl Iterator<Item = (Vec2, &T)> {
         self.neighbors4(v)
             .map(|coord| (coord, self.at(coord).unwrap()))
     }
 
-    pub fn neighbor_cells8(&self, v: Vec2) -> impl Iterator<Item = (Vec2, &T)> + '_ {
+    pub fn neighbor_cells8(&self, v: Vec2) -> impl Iterator<Item = (Vec2, &T)> {
         self.neighbors8(v)
             .map(|coord| (coord, self.at(coord).unwrap()))
     }

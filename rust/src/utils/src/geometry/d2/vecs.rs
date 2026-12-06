@@ -1,4 +1,4 @@
-use crate::geometry::d2::coordinates::CardinalDirection;
+use crate::geometry::d2::coordinates::{CardinalDirection, PrincipalWinds};
 use std::ops::{Add, AddAssign, Div, Mul, Neg, Sub, SubAssign};
 
 #[derive(PartialEq, Eq, Clone, Copy, Hash)]
@@ -47,6 +47,18 @@ impl Vec2 {
             x: self.x.signum(),
             y: self.y.signum(),
         }
+    }
+
+    pub fn neighbours4(self) -> impl Iterator<Item = Self> {
+        CardinalDirection::ALL
+            .map(move |dir| self.move_in_direction(dir))
+            .into_iter()
+    }
+
+    pub fn neighbours8(self) -> impl Iterator<Item = Self> {
+        PrincipalWinds::ALL
+            .map(move |dir| self.move_in_direction(dir))
+            .into_iter()
     }
 }
 
