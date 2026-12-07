@@ -12,3 +12,4 @@ itertools = { workspace = true }
 
 aoc = { "path" = "../aoc" }
 utils = { "path" = "../utils" }
+z3 = { version = "0.25.0" }
