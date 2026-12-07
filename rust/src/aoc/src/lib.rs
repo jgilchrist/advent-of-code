@@ -79,6 +79,12 @@ const impl From<i64> for Solution {
     }
 }
 
+const impl From<!> for Solution {
+    fn from(_: !) -> Self {
+        panic!("Diverging solution")
+    }
+}
+
 impl std::fmt::Display for Solution {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
