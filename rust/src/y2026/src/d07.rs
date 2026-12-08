@@ -117,8 +117,6 @@ impl AocSolution for Day07 {
 
                     solver.assert((&from.x + r(v.x)).eq(&s.x));
                     solver.assert((&from.y + r(v.y)).eq(&s.y));
-                    solver.assert((&s.x - r(v.x)).eq(&from.x));
-                    solver.assert((&s.y - r(v.y)).eq(&from.y));
                 }
                 Instruction::Between(a, b) => {
                     let s = &vars[s];
