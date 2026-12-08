@@ -4,6 +4,8 @@ pub mod geometry;
 mod hash;
 mod heap;
 pub mod iters;
+pub mod linear;
+pub mod matrix;
 pub mod search;
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
