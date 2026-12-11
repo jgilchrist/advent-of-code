@@ -1,13 +1,23 @@
 use aoc::prelude::*;
+use std::cmp::Ordering;
 use std::ops::RangeInclusive;
-use utils::prelude::*;
 
 pub struct Day08;
 
-fn source_idx(ranges: &Map<RangeInclusive<u64>, Option<RangeInclusive<u64>>>, i: u64) -> u64 {
-    let (from_range, to_range) = ranges.iter().find(|(r, _)| r.contains(&i)).unwrap();
+fn source_idx(ranges: &Vec<(RangeInclusive<u64>, Option<RangeInclusive<u64>>)>, i: u64) -> u64 {
+    let idx = ranges
+        .binary_search_by(|(from, _)| {
+            if *from.end() < i {
+                Ordering::Less
+            } else if *from.start() > i {
+                Ordering::Greater
+            } else {
+                Ordering::Equal
+            }
+        })
+        .unwrap();
 
-    let Some(to_range) = to_range else {
+    let (from_range, Some(to_range)) = &ranges[idx] else {
         return i;
     };
 
@@ -24,15 +34,15 @@ fn get_password(seed: &[char], start: u64, len: u64) -> String {
 
     let password_char_indices = (0..len).map(|i| password_start_idx + i).collect::<Vec<_>>();
 
-    let mut ranges = Map::<RangeInclusive<u64>, Option<RangeInclusive<u64>>>::new();
-    ranges.insert(0..=seed.len() as u64 - 1, None);
+    let ranges = {
+        let mut ranges = Vec::<(RangeInclusive<u64>, Option<RangeInclusive<u64>>)>::new();
+        ranges.push((0..=seed.len() as u64 - 1, None));
 
-    {
         let mut i = 0u64;
         let mut len = 0u64;
         let mut start = seed.len() as u64;
 
-        loop {
+        while start < password_end_idx {
             let mapped_range = start..=start + len;
             let range = i..=i + len;
 
@@ -40,23 +50,17 @@ fn get_password(seed: &[char], start: u64, len: u64) -> String {
             start += len + 1;
             len += 1;
 
-            ranges.insert(mapped_range.clone(), Some(range));
-
-            if mapped_range.contains(&password_end_idx) {
-                break;
-            }
+            ranges.push((mapped_range, Some(range)));
         }
-    }
 
-    let source_indices = password_char_indices
+        ranges
+    };
+
+    password_char_indices
         .iter()
         .map(|i| source_idx(&ranges, *i))
-        .collect::<Vec<_>>();
-
-    source_indices
-        .iter()
-        .map(|i| seed[*i as usize])
-        .collect::<String>()
+        .map(|i| seed[i as usize])
+        .collect()
 }
 
 impl AocSolution for Day08 {
