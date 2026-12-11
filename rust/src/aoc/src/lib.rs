@@ -81,7 +81,7 @@ const impl From<i64> for Solution {
 
 const impl From<!> for Solution {
     fn from(_: !) -> Self {
-        panic!("Diverging solution")
+        unreachable!()
     }
 }
 
