@@ -13,6 +13,7 @@ mod d05;
 mod d06;
 mod d07;
 mod d08;
+mod d10;
 // @mod@
 
 impl AocYear for Y2026 {
@@ -27,7 +28,7 @@ impl AocYear for Y2026 {
     type D07 = d07::Day07;
     type D08 = d08::Day08;
     type D09 = Unsolved;
-    type D10 = Unsolved;
+    type D10 = d10::Day10;
     type D11 = Unsolved;
     type D12 = Unsolved;
     type D13 = Unsolved;
