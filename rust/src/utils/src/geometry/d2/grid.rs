@@ -1,6 +1,7 @@
 #![expect(clippy::cast_sign_loss)]
 
 use super::{coordinates::PrincipalWinds, vecs::Vec2};
+use crate::prelude::Set;
 
 #[derive(Clone)]
 pub struct Grid<T> {
@@ -117,11 +118,11 @@ impl<T> Grid<T> {
         self.iter_coords().map(|c| (c, self.at(c).unwrap()))
     }
 
-    pub fn cells_matching(&self, f: impl Fn(&T) -> bool) -> Vec<Vec2> {
+    pub fn cells_matching(&self, f: impl Fn(&T) -> bool) -> Set<Vec2> {
         self.iter_cells()
             .filter(|(_, cell)| f(cell))
             .map(|(coord, _)| coord)
-            .collect::<Vec<_>>()
+            .collect()
     }
 
     pub fn map_cells<X>(&self, f: impl Fn(Vec2, &T) -> X) -> Grid<X> {
