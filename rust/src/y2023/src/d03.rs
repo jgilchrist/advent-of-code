@@ -80,7 +80,7 @@ fn extract_number(g: &Grid<Cell>, seen_coords: &mut Set<Vec2>, start: Vec2) -> O
 }
 
 fn get_symbol_coords(grid: &Grid<Cell>) -> Vec<Vec2> {
-    grid.iter_cells()
+    grid.iter()
         .filter(|(_, val)| matches!(val, Cell::Symbol(_)))
         .map(|(c, _)| c)
         .collect::<Vec<_>>()

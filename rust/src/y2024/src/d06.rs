@@ -37,7 +37,7 @@ impl AocSolution for Day06 {
         let parsed_grid = input.grid::<ParsedCell>();
 
         let initial_position = parsed_grid
-            .iter_cells()
+            .iter()
             .find(|(_, c)| **c == ParsedCell::InitialPosition)
             .unwrap()
             .0;

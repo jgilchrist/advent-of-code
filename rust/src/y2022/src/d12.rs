@@ -56,11 +56,7 @@ impl AocSolution for Day12 {
     type Input = (Grid<Cell>, Vec2);
     fn process_input(input: Input) -> Self::Input {
         let grid = input.grid::<Cell>();
-        let start = grid
-            .iter_cells()
-            .find(|(_, cell)| cell.is_start())
-            .unwrap()
-            .0;
+        let start = grid.iter().find(|(_, cell)| cell.is_start()).unwrap().0;
 
         (grid, start)
     }
@@ -87,9 +83,8 @@ impl AocSolution for Day12 {
         // in a single run of the algorithm, but to keep the general algorithm
         // implementation clean it's done this way instead - it's fast enough
         // anyway.
-        grid.cells_matching(|cell| cell.0 == 'a')
-            .iter()
-            .filter_map(|&coord| {
+        grid.coords_matching(|cell| cell.0 == 'a')
+            .filter_map(|coord| {
                 search::djikstra(
                     &coord,
                     |pos| generate_successors(grid, *pos),

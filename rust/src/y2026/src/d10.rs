@@ -50,7 +50,7 @@ impl AocSolution for Day10 {
             let grid = i.grid::<Cell>();
 
             let robots = grid
-                .cells_matching(|c| *c == Cell::Robot)
+                .coords_matching(|c| *c == Cell::Robot)
                 .into_iter()
                 .collect::<Vec<_>>();
 
@@ -85,9 +85,8 @@ impl AocSolution for Day10 {
             let mut distance = 0;
 
             let distance_from_goal = grid
-                .cells_matching(|c| *c != Cell::Wall)
-                .iter()
-                .map(|c| (*c, distance_to_goal(grid, *c)))
+                .coords_matching(|c| *c != Cell::Wall)
+                .map(|c| (c, distance_to_goal(grid, c)))
                 .collect::<Map<_, _>>();
 
             let path = astar(

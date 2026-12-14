@@ -17,7 +17,7 @@ impl AocSolution for Day08 {
         let mut frequencies = Set::<char>::new();
 
         // Build up a list of all of the frequencies
-        grid.iter_cells().for_each(|(_, c)| {
+        grid.iter().for_each(|(_, c)| {
             if let Some(c) = c {
                 frequencies.insert(*c);
             }
@@ -27,10 +27,10 @@ impl AocSolution for Day08 {
 
         for frequency in frequencies {
             // Get all of the nodes of this frequency on the grid
-            let node_positions = grid.cells_matching(|c| *c == Some(frequency));
+            let node_positions = grid.coords_matching(|c| *c == Some(frequency));
 
             // For each pair of nodes...
-            for [&node_a, &node_b] in node_positions.iter().array_combinations() {
+            for [node_a, node_b] in node_positions.array_combinations() {
                 let dist = node_a - node_b;
 
                 let antinode_1 = node_a + dist;
@@ -41,7 +41,7 @@ impl AocSolution for Day08 {
             }
         }
 
-        antinode_grid.cells_matching(|c| *c).len()
+        antinode_grid.coords_matching(|c| *c).count()
     }
 
     const PART2_SOLUTION: SolutionStatus = solution(1045);
@@ -49,7 +49,7 @@ impl AocSolution for Day08 {
         let mut frequencies = Set::<char>::new();
 
         // Build up a list of all of the frequencies
-        grid.iter_cells().for_each(|(_, c)| {
+        grid.iter().for_each(|(_, c)| {
             if let Some(c) = c {
                 frequencies.insert(*c);
             }
@@ -59,10 +59,10 @@ impl AocSolution for Day08 {
 
         for frequency in frequencies {
             // Get all of the nodes of this frequency on the grid
-            let node_positions = grid.cells_matching(|c| *c == Some(frequency));
+            let node_positions = grid.coords_matching(|c| *c == Some(frequency));
 
             // For each pair of nodes...
-            for [&node_a, &node_b] in node_positions.iter().array_combinations() {
+            for [node_a, node_b] in node_positions.array_combinations() {
                 let dist = node_a - node_b;
 
                 let mut antinode_1 = node_a;
@@ -81,6 +81,6 @@ impl AocSolution for Day08 {
             }
         }
 
-        antinode_grid.cells_matching(|c| *c).len()
+        antinode_grid.coords_matching(|c| *c).count()
     }
 }

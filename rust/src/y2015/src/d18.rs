@@ -72,9 +72,7 @@ fn game_of_life_rule(map: &Grid<Cell>, coord: Vec2, cell: &Cell) -> Cell {
 }
 
 fn count_lit_cells(map: &Grid<Cell>) -> usize {
-    map.iter_cells()
-        .filter(|&(_, value)| *value == Cell::On)
-        .count()
+    map.iter().filter(|&(_, value)| *value == Cell::On).count()
 }
 
 impl AocSolution for Day18 {

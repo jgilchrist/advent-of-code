@@ -1,7 +1,6 @@
 #![expect(clippy::cast_sign_loss)]
 
 use super::{coordinates::PrincipalWinds, vecs::Vec2};
-use crate::prelude::Set;
 
 #[derive(Clone)]
 pub struct Grid<T> {
@@ -35,7 +34,7 @@ impl<T> Grid<T> {
         );
 
         // Copy all the values from the original grid to a position offset by (1, 1) to account for the border
-        self.iter_cells().for_each(|(pos, value)| {
+        self.iter().for_each(|(pos, value)| {
             grid_with_border.set_at(
                 pos.move_in_direction(PrincipalWinds::SouthEast),
                 value.clone(),
@@ -109,27 +108,26 @@ impl<T> Grid<T> {
         v.x >= 0 && v.x < self.x_size as i32 && v.y >= 0 && v.y < self.y_size as i32
     }
 
-    pub fn iter_coords(&self) -> impl Iterator<Item = Vec2> + '_ {
+    pub fn iter_coords(&self) -> impl Iterator<Item = Vec2> {
         (0..self.y_size)
             .flat_map(move |y| (0..self.x_size).map(move |x| Vec2::new(x as i32, y as i32)))
     }
 
-    pub fn iter_cells(&self) -> impl Iterator<Item = (Vec2, &T)> + '_ {
+    pub fn iter(&self) -> impl Iterator<Item = (Vec2, &T)> {
         self.iter_coords().map(|c| (c, self.at(c).unwrap()))
     }
 
-    pub fn cells_matching(&self, f: impl Fn(&T) -> bool) -> Set<Vec2> {
-        self.iter_cells()
-            .filter(|(_, cell)| f(cell))
+    pub fn coords_matching(&self, f: impl Fn(&T) -> bool) -> impl Iterator<Item = Vec2> {
+        self.iter()
+            .filter(move |(_, cell)| f(cell))
             .map(|(coord, _)| coord)
-            .collect()
     }
 
     pub fn map_cells<X>(&self, f: impl Fn(Vec2, &T) -> X) -> Grid<X> {
         Grid::new(
             self.x_size,
             self.y_size,
-            self.iter_cells()
+            self.iter()
                 .map(|(coord, value)| f(coord, value))
                 .collect::<Vec<_>>(),
         )
@@ -139,7 +137,7 @@ impl<T> Grid<T> {
         &self,
         from_coord: Vec2,
         direction: PrincipalWinds,
-    ) -> impl Iterator<Item = Vec2> + '_ {
+    ) -> impl Iterator<Item = Vec2> {
         let max_possible_size = self.x_size.max(self.y_size);
 
         (1..max_possible_size)
@@ -151,7 +149,7 @@ impl<T> Grid<T> {
         &self,
         from_coord: Vec2,
         direction: PrincipalWinds,
-    ) -> impl Iterator<Item = Vec2> + '_ {
+    ) -> impl Iterator<Item = Vec2> {
         let max_possible_size = self.x_size.max(self.y_size);
 
         (0..max_possible_size)
@@ -163,7 +161,7 @@ impl<T> Grid<T> {
         &self,
         from_coord: Vec2,
         direction: PrincipalWinds,
-    ) -> impl Iterator<Item = &T> + '_ {
+    ) -> impl Iterator<Item = &T> {
         self.raycast_coords(from_coord, direction)
             .map(|coord| self.at(coord).unwrap())
     }
@@ -172,7 +170,7 @@ impl<T> Grid<T> {
         &self,
         from_coord: Vec2,
         direction: PrincipalWinds,
-    ) -> impl Iterator<Item = &T> + '_ {
+    ) -> impl Iterator<Item = &T> {
         self.raycast_coords_inclusive(from_coord, direction)
             .map(|coord| self.at(coord).unwrap())
     }
@@ -180,7 +178,7 @@ impl<T> Grid<T> {
 
 impl std::fmt::Debug for Grid<bool> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        for (coord, value) in self.iter_cells() {
+        for (coord, value) in self.iter() {
             if coord.x == 0 {
                 writeln!(f)?;
             }
@@ -194,7 +192,7 @@ impl std::fmt::Debug for Grid<bool> {
 
 impl std::fmt::Debug for Grid<usize> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        for (coord, value) in self.iter_cells() {
+        for (coord, value) in self.iter() {
             if coord.x == 0 {
                 writeln!(f)?;
             }

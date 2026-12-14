@@ -13,7 +13,7 @@ impl AocSolution for Day08 {
     const PART1_SOLUTION: SolutionStatus = solution(1717);
     fn part1(input: &Self::Input) -> impl Into<Solution> {
         input
-            .iter_cells()
+            .iter()
             .filter(|(tree_coord, tree_height)| {
                 CardinalDirection::ALL
                     .map(|direction| {
@@ -35,7 +35,7 @@ impl AocSolution for Day08 {
     const PART2_SOLUTION: SolutionStatus = solution(321975);
     fn part2(input: &Self::Input) -> impl Into<Solution> {
         input
-            .iter_cells()
+            .iter()
             .map(|(tree_coord, tree_height)| {
                 CardinalDirection::ALL
                     .map(|direction| input.raycast_cells(tree_coord, direction.into()))

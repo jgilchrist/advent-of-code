@@ -40,7 +40,7 @@ fn calculate_regions(grid: &Grid<Option<char>>) -> Vec<(char, Set<Vec2>)> {
     let mut seen_squares: Set<Vec2> = Set::new();
     let mut regions: Vec<(char, Set<Vec2>)> = Vec::new();
 
-    for (pos, char) in grid.iter_cells() {
+    for (pos, char) in grid.iter() {
         // Skip any squares we've already made part of a region
         if seen_squares.contains(&pos) {
             continue;

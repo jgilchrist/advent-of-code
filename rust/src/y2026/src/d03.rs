@@ -27,7 +27,7 @@ impl AocSolution for Day03 {
         let grid = input.grid::<Position>();
 
         let trees = grid
-            .cells_matching(|t| *t == Position::Tree)
+            .coords_matching(|t| *t == Position::Tree)
             .into_iter()
             .collect();
 

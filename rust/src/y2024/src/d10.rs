@@ -39,10 +39,9 @@ impl AocSolution for Day10 {
 
     const PART1_SOLUTION: SolutionStatus = solution(624);
     fn part1(grid: &Self::Input) -> impl Into<Solution> {
-        grid.cells_matching(|c| *c == 0)
-            .iter()
+        grid.coords_matching(|c| *c == 0)
             .map(|start| {
-                let mut current_cells = vec![*start];
+                let mut current_cells = vec![start];
 
                 // For each number we want to find, look for all neighbors of our current cells that
                 // match that number
@@ -60,9 +59,8 @@ impl AocSolution for Day10 {
 
     const PART2_SOLUTION: SolutionStatus = solution(1483);
     fn part2(grid: &Self::Input) -> impl Into<Solution> {
-        grid.cells_matching(|c| *c == 0)
-            .iter()
-            .map(|s| number_of_trails_from_s(grid, *s))
+        grid.coords_matching(|c| *c == 0)
+            .map(|s| number_of_trails_from_s(grid, s))
             .sum::<usize>()
     }
 }
